@@ -1,0 +1,112 @@
+id: PM_KISAN
+display_names:
+  mr: पीएम-किसान सन्मान निधी तक्रार
+  hi: पीएम-किसान सम्मान निधि शिकायत
+  en: PM-KISAN Samman Nidhi Grievance
+keywords:
+  mr:
+    - पीएम किसान
+    - हप्ता
+    - दोन हजार रुपये
+    - सन्मान निधी
+    - ई-केवायसी
+    - लँड सीडिंग
+    - बँक खाते आधार लिंक
+  hi:
+    - पीएम किसान
+    - किस्त
+    - दो हजार
+    - सम्मान निधि
+    - ई-केवाईसी
+    - लैंड सीडिंग
+    - आधार लिंक
+  en:
+    - pm kisan
+    - installment
+    - 2000 rupees
+    - samman nidhi
+    - ekyc
+    - land seeding
+    - aadhaar seeding
+required_slots:
+  - key: farmer_name
+    type: string
+    followup_question:
+      mr: आपले पूर्ण नाव काय आहे?
+      hi: आपका पूरा नाम क्या है?
+      en: What is your full name?
+    evidence_hint: Name on PM-KISAN registration or Aadhaar
+    extraction_hint: Beneficiary farmer name
+  - key: district
+    type: string
+    followup_question:
+      mr: आपला जिल्हा कोणता आहे?
+      hi: आपका जिला कौन सा है?
+      en: Which district are you from?
+    evidence_hint: District registered on portal
+    extraction_hint: District name
+  - key: taluka
+    type: string
+    followup_question:
+      mr: आपला तालुका कोणता आहे?
+      hi: आपकी तहसील / तालुका कौन सी है?
+      en: What is your taluka / tehsil?
+    evidence_hint: Block / Taluka registered on portal
+    extraction_hint: Taluka name
+  - key: village
+    type: string
+    followup_question:
+      mr: आपले गाव कोणते आहे?
+      hi: आपका गाँव कौन सा है?
+      en: What is your village name?
+    evidence_hint: Village registered on portal
+    extraction_hint: Village name
+  - key: problem_description
+    type: string
+    followup_question:
+      mr: पीएम-किसान योजनेबाबत नेमकी काय अडचण येत आहे?
+      hi: पीएम-किसान योजना से संबंधित क्या समस्या आ रही है?
+      en: What exact issue are you facing with PM-KISAN?
+    evidence_hint: Error displayed on beneficiary status check
+    extraction_hint: Grievance description
+  - key: registered
+    type: boolean
+    followup_question:
+      mr: आपली पीएम-किसान पोर्टलवर नोंदणी झाली आहे का?
+      hi: क्या आपका पीएम-किसान पोर्टल पर पहले से पंजीकरण हो चुका है?
+      en: Are you already registered on the PM-KISAN portal?
+    evidence_hint: Registration acknowledgment or status screenshot
+    extraction_hint: True if registered, false if fresh application
+  - key: pending_installment
+    type: string
+    followup_question:
+      mr: आपला कितवा हप्ता प्रलंबित आहे?
+      hi: आपकी कौन सी किस्त रुकी हुई है?
+      en: Which installment number is currently pending?
+    evidence_hint: Number of pending installment shown on status page
+    extraction_hint: Installment number or description
+optional_slots:
+  - key: previous_installments_received
+    type: string
+    followup_question:
+      mr: यापूर्वी आपल्याला किती हप्ते मिळाले होते?
+      hi: इससे पहले आपको कितनी किस्तें मिल चुकी हैं?
+      en: How many installments have you received previously?
+    evidence_hint: Beneficiary installment ledger
+    extraction_hint: Count of prior installments credited
+  - key: registration_or_aadhaar_last4_or_application_no
+    type: string
+    followup_question:
+      mr: आपला पीएम-किसान नोंदणी क्रमांक किंवा आधार कार्डाचे शेवटचे ४ अंक सांगा.
+      hi: अपना पीएम-किसान पंजीकरण नंबर या आधार के अंतिम 4 अंक बताएं।
+      en: Please share your PM-KISAN registration number or last 4 digits of Aadhaar.
+    evidence_hint: Registration ID or last 4 digits of Aadhaar
+    extraction_hint: Identifier string
+  - key: when_it_happened
+    type: string
+    followup_question:
+      mr: हा हप्ता साधारणपणे कधी जमा व्हायला हवा होता?
+      hi: यह किस्त कब आनी चाहिए थी?
+      en: When was this installment expected to be credited?
+    evidence_hint: Release date of nationwide installment
+    extraction_hint: Expected credit period

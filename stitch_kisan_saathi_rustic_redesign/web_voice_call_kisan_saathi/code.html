@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;700&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-container":"#bef1c3","inverse-surface":"#382e28","tertiary-fixed-dim":"#a0d3a7","secondary-fixed":"#ffe083","error":"#ba1a1a","on-primary-fixed-variant":"#7f2a1e","primary-fixed":"#ffdad4","primary-fixed-dim":"#ffb4a8","on-tertiary-fixed":"#00210b","background":"#fff8f5","secondary-fixed-dim":"#e5c456","surface-container-low":"#fff1e9","surface-container-high":"#f6e5db","on-secondary-container":"#755e00","primary":"#893125","on-surface-variant":"#56423f","on-error":"#ffffff","tertiary":"#295735","inverse-primary":"#ffb4a8","on-tertiary":"#ffffff","on-primary-container":"#ffddd8","on-secondary-fixed":"#231b00","tertiary-fixed":"#bbefc1","secondary":"#735c00","on-tertiary-fixed-variant":"#22502e","surface-bright":"#fff8f5","inverse-on-surface":"#ffede3","surface-container-lowest":"#ffffff","surface":"#fff8f5","primary-container":"#a8483a","on-secondary":"#ffffff","surface-variant":"#f0dfd5","on-error-container":"#93000a","outline-variant":"#dcc0bc","surface-tint":"#9e4133","on-primary":"#ffffff","surface-container-highest":"#f0dfd5","surface-container":"#fcebe0","on-background":"#221a14","on-surface":"#221a14","tertiary-container":"#42704b","on-secondary-fixed-variant":"#564500","on-primary-fixed":"#410100","error-container":"#ffdad6","surface-dim":"#e8d7cd","outline":"#89726e","secondary-container":"#fdda6a"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{margin:"2rem","space-md":"1rem","space-xs":"0.25rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xl":"2.5rem",gutter:"1.5rem"},fontFamily:{"display-hero":["Domine"],"label-tag":["Domine"],subheading:["Domine"],"headline-lg":["Domine"],"label-lg":["\"Source Sans 3\""],"body-md":["\"Source Sans 3\""],"headline-lg-mobile":["Domine"],"body-sm":["\"Source Sans 3\""],"display-hero-mobile":["Domine"],"headline-sm":["Domine"],"label-md":["\"Source Sans 3\""],"body-lg":["\"Source Sans 3\""],"headline-md":["Domine"]},fontSize:{"display-hero":["48px",{lineHeight:"56px",letterSpacing:"-0.01em",fontWeight:"700"}],"label-tag":["11px",{lineHeight:"14px",letterSpacing:"0.08em",fontWeight:"700"}],subheading:["18px",{lineHeight:"26px",fontWeight:"400"}],"headline-lg":["36px",{lineHeight:"44px",fontWeight:"700"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.06em",fontWeight:"700"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg-mobile":["26px",{lineHeight:"34px",fontWeight:"700"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"display-hero-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"32px",fontWeight:"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter"><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="bg-surface-container-high text-on-surface font-bold rounded-lg"><a class="px-space-sm py-space-xs font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="report-grievance" href="#">Report Grievance</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="track-status" href="#">Track Status</a></nav><div class="flex items-center justify-center"><a class="flex flex-col md:flex-row items-center gap-space-sm group text-decoration-none" data-path="home" href="#"><div class="relative flex items-center justify-center p-space-xs rounded-full bg-surface-container shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCB1la4bGAL_CdDqNLDSE-9WHyvkA1IpB0oi3MC2qvFSdOzyOJH-2avHGCrCWsEf513txaThQpHoXmCfrpcPn7QVPKX3VM5PW2Wa8ErAmwyxLs96OREc4rNh1bzmvcPwuWoXdE7yP_7pEqTdze4aAUTlteroxLjXDCOa1yC5H-JSVCBAKnTY7Vpj09AXTzaw2ZYL7wboOfkrgSAf8Hp3yHDW3xCZtd1U8ZdpKdcR1E"/></div><div class="flex flex-col text-center md:text-left"><span class="font-headline-sm text-headline-sm text-primary group-hover:text-primary-container transition-colors leading-none">Kisan Saathi</span><span class="font-label-tag text-label-tag tracking-widest text-on-surface-variant uppercase mt-space-xs">Agrarian Grievance Support</span></div></a></div><div class="flex items-center gap-space-md"><nav class="hidden xl:flex items-center gap-space-lg" data-active-classes="bg-surface-container-high text-on-surface font-bold rounded-lg"><a aria-current="page" class="px-space-sm py-space-xs uppercase tracking-wider transition-colors bg-surface-container-high text-on-surface font-bold rounded-lg" data-path="voice-call" href="#">Voice Call</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="staff-admin" href="#">Staff Admin</a></nav><div class="hidden sm:flex items-center bg-surface-container-low rounded-lg p-space-xs"><button class="px-space-sm py-space-xs font-label-md text-label-md rounded bg-surface text-primary shadow-[0_1px_8px_rgba(0,0,0,0.04)]" type="button">EN</button><button class="px-space-sm py-space-xs font-label-md text-label-md rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">हिन्दी</button><button class="px-space-sm py-space-xs font-label-md text-label-md rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">मराठी</button></div><a class="inline-flex items-center justify-center px-space-lg py-space-sm bg-secondary-container text-on-secondary-container font-label-lg text-label-lg uppercase rounded-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all" data-path="report-grievance" href="#">Report</a></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
+<!-- Top Utility Context Bar -->
+<section class="w-full bg-surface-container-high py-space-sm px-margin">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md">
+<a class="inline-flex items-center gap-space-xs font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" data-path="home" href="#">
+<span class="material-symbols-outlined text-body-md">west</span>
+          Back to Home
+        </a>
+<span class="text-outline-variant font-label-md">/</span>
+<a class="inline-flex items-center gap-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="track-status" href="#">
+<span class="material-symbols-outlined text-body-md">receipt_long</span>
+          Track Status
+        </a>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-space-xs rounded-full">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-md text-label-md text-tertiary">Field Relay Service Active • All Regions</span>
+</div>
+</div>
+</section>
+<!-- Main Rustic Terminal Experience -->
+<section class="relative w-full py-space-xl px-margin bg-surface">
+<!-- Subtle Background Agrarian Motif -->
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Primary Voice Calling Terminal -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Main Terminal Parchment Card -->
+<div class="relative bg-surface-container-lowest p-space-lg md:p-space-xl rounded-xl shadow-md overflow-hidden">
+<!-- Tactile Wood-Block Stamp & Archival Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-md bg-surface-container-low/50 p-space-md rounded-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shadow-sm">
+<span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: 'FILL' 1;">mic</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-tag text-label-tag uppercase text-primary tracking-widest">Archival Line 04-B</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Browser Audio Direct Transmission</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-space-xs rounded">
+<span class="material-symbols-outlined text-primary text-body-md">verified_user</span>
+<span class="font-label-md text-label-md text-on-surface">End-to-End Encrypted Relay</span>
+</div>
+</div>
+<!-- Title Block -->
+<div class="mt-space-lg flex flex-col gap-space-xs text-left">
+<span class="font-label-tag text-label-tag uppercase tracking-widest text-secondary font-bold">आवाज द्वारे तक्रार नोंदणी</span>
+<h1 class="font-headline-lg text-headline-lg text-primary">Web Voice Call — Kisan Saathi</h1>
+<p class="font-subheading text-subheading text-on-surface-variant max-w-2xl">
+              Speak in Marathi, Hindi, or English directly from your browser. No app install needed. Your distress call is immediately transcribed into official grievance records.
+            </p>
+</div>
+<!-- Configuration Panel (Inputs) -->
+<div class="mt-space-lg grid grid-cols-1 md:grid-cols-2 gap-space-md p-space-md bg-surface-container-low rounded-lg shadow-sm">
+<!-- Mobile Number -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center justify-between" for="farmer-phone">
+<span>Farmer Mobile Number</span>
+<span class="font-label-md text-label-md text-primary font-normal">आवश्यक / Mandatory</span>
+</label>
+<div class="relative flex items-center">
+<span class="absolute left-space-md font-label-lg text-label-lg text-on-surface-variant font-bold">+91</span>
+<input class="w-full h-12 pl-14 pr-space-md rounded bg-surface-container-lowest font-body-md text-body-md text-on-surface shadow-sm focus:outline-none focus:bg-surface-bright" id="farmer-phone" placeholder="98230 XXXXX" type="tel" value="9876543210"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">We send case tracking reference ID via SMS text.</span>
+</div>
+<!-- Vernacular Selector -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface">
+                Preferred Voice Dialect / भाषा निवडा
+              </label>
+<div class="grid grid-cols-3 gap-space-xs h-12">
+<button class="lang-toggle-btn h-full rounded font-label-md text-label-md uppercase tracking-wider bg-primary text-on-primary shadow-sm flex items-center justify-center transition-all" id="lang-mr" type="button">
+                  मराठी
+                </button>
+<button class="lang-toggle-btn h-full rounded font-label-md text-label-md uppercase tracking-wider bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-all flex items-center justify-center" id="lang-hi" type="button">
+                  हिन्दी
+                </button>
+<button class="lang-toggle-btn h-full rounded font-label-md text-label-md uppercase tracking-wider bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-all flex items-center justify-center" id="lang-en" type="button">
+                  English
+                </button>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">AI speech recognition adapts automatically to rustic accents.</span>
+</div>
+</div>
+<!-- Pulsing Audio Visualizer Ring Interactive Centerpiece -->
+<div class="my-space-xl flex flex-col items-center justify-center text-center">
+<div class="relative flex items-center justify-center w-56 h-56 md:w-64 md:h-64">
+<!-- Outer concentric rustic pulse wave 1 -->
+<div class="absolute inset-0 rounded-full bg-secondary-container/30 transition-all duration-700 animate-ping" id="pulse-outer"></div>
+<!-- Outer concentric rustic pulse wave 2 -->
+<div class="absolute inset-4 rounded-full bg-primary-container/20 transition-all duration-500" id="pulse-mid"></div>
+<!-- Wooden Ring / Dial Container -->
+<div class="relative z-10 w-44 h-44 rounded-full bg-surface-container flex flex-col items-center justify-center shadow-xl text-center p-space-sm cursor-pointer group">
+<div class="w-32 h-32 rounded-full bg-primary flex flex-col items-center justify-center text-on-primary shadow-md group-hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-display-hero group-hover:rotate-6 transition-transform" id="call-mic-icon" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span class="font-label-tag text-label-tag uppercase tracking-widest mt-space-xs text-secondary-fixed" id="call-status-label">Ready</span>
+</div>
+</div>
+</div>
+<!-- Live Decibel / Frequency Bars Simulation -->
+<div class="mt-space-lg flex items-center gap-1.5 h-10 px-space-md py-space-xs bg-surface-container rounded-full shadow-sm">
+<span class="font-label-tag text-label-tag uppercase text-on-surface-variant mr-space-xs">Voice Feed:</span>
+<div class="w-1.5 h-3 bg-primary rounded-full transition-all duration-150 bar-freq"></div>
+<div class="w-1.5 h-6 bg-secondary-container rounded-full transition-all duration-150 bar-freq"></div>
+<div class="w-1.5 h-8 bg-primary-container rounded-full transition-all duration-150 bar-freq"></div>
+<div class="w-1.5 h-4 bg-tertiary-container rounded-full transition-all duration-150 bar-freq"></div>
+<div class="w-1.5 h-7 bg-primary rounded-full transition-all duration-150 bar-freq"></div>
+<div class="w-1.5 h-2 bg-secondary rounded-full transition-all duration-150 bar-freq"></div>
+<div class="w-1.5 h-5 bg-tertiary rounded-full transition-all duration-150 bar-freq"></div>
+<span class="font-label-lg text-label-lg text-on-surface ml-space-sm tabular-nums" id="timer-display">00:00</span>
+</div>
+<!-- Dynamic Transcript Status readout -->
+<p class="mt-space-sm font-subheading text-subheading text-on-surface-variant italic" id="live-transcription-note">
+              "Press Start Speaking to initiate direct distress audio call..."
+            </p>
+</div>
+<!-- Accessible Action Buttons -->
+<div class="flex flex-col sm:flex-row items-center justify-center gap-space-md pt-space-md bg-surface-container-low p-space-md rounded-lg">
+<button class="w-full sm:w-auto min-h-12 px-space-xl py-space-sm rounded bg-secondary-container text-on-secondary-container font-label-lg text-label-lg uppercase tracking-wider flex items-center justify-center gap-space-sm shadow-md hover:bg-secondary-fixed hover:text-on-secondary-fixed active:translate-x-0.5 active:translate-y-0.5 transition-all" id="btn-start-call" type="button">
+<span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span id="btn-text">Start Speaking</span>
+</button>
+<button class="w-full sm:w-auto min-h-12 px-space-lg py-space-sm rounded bg-primary-container text-on-primary font-label-lg text-label-lg uppercase tracking-wider flex items-center justify-center gap-space-sm shadow-md hover:bg-primary transition-all" id="btn-reset-call" type="button">
+<span class="material-symbols-outlined text-body-lg">refresh</span>
+<span>New Call</span>
+</button>
+<button class="w-full sm:w-auto min-h-12 px-space-md py-space-sm rounded bg-surface-container text-on-surface font-label-lg text-label-lg uppercase tracking-wider flex items-center justify-center gap-space-xs hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-body-lg">volume_up</span>
+<span>Test Audio</span>
+</button>
+</div>
+</div>
+<!-- Multilingual Mic Permission Helper Box (3 Columns) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center gap-space-xs mb-space-md">
+<span class="material-symbols-outlined text-primary text-headline-sm">security_update_good</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Microphone Access Guidance / परवानगी मार्गदर्शक</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- English Column -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col justify-between gap-space-xs">
+<div>
+<span class="font-label-tag text-label-tag uppercase tracking-widest text-secondary font-bold">English Notice</span>
+<p class="font-body-md text-body-md text-on-surface mt-space-xs font-semibold">
+                  Allow microphone access when prompted by your browser.
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                  A small pop-up will appear at the top of your screen. Click <strong>'Allow'</strong> or <strong>'Share'</strong>.
+                </p>
+</div>
+<div class="mt-space-sm flex items-center gap-space-xs text-tertiary font-label-md">
+<span class="material-symbols-outlined text-body-sm">check_circle</span>
+<span>Chrome, Safari, Firefox</span>
+</div>
+</div>
+<!-- Marathi Column -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col justify-between gap-space-xs">
+<div>
+<span class="font-label-tag text-label-tag uppercase tracking-widest text-primary font-bold">मराठी सूचना</span>
+<p class="font-body-md text-body-md text-on-surface mt-space-xs font-semibold">
+                  ब्राउझरने विचारल्यावर मायक्रोफोन परवानगी द्या.
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                  तुमच्या स्क्रीनवर वर एक सूचना दिसेल. कृपया <strong>'परवानगी द्या' (Allow)</strong> बटण दाबावे.
+                </p>
+</div>
+<div class="mt-space-sm flex items-center gap-space-xs text-tertiary font-label-md">
+<span class="material-symbols-outlined text-body-sm">check_circle</span>
+<span>सर्व मोबाईल ब्राऊझरवर चालते</span>
+</div>
+</div>
+<!-- Hindi Column -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col justify-between gap-space-xs">
+<div>
+<span class="font-label-tag text-label-tag uppercase tracking-widest text-on-surface-variant font-bold">हिन्दी निर्देश</span>
+<p class="font-body-md text-body-md text-on-surface mt-space-xs font-semibold">
+                  ब्राउज़र पूछे जाने पर माइक्रोफ़ोन की अनुमति दें।
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                  स्क्रीन के शीर्ष पर अनुमति बॉक्स दिखाई देगा। वहाँ <strong>'स्वीकार करें' (Allow)</strong> चुनें।
+                </p>
+</div>
+<div class="mt-space-sm flex items-center gap-space-xs text-tertiary font-label-md">
+<span class="material-symbols-outlined text-body-sm">check_circle</span>
+<span>कोई ऐप डाउनलोड नहीं करना</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar Assistance & WhatsApp Fallback -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- WhatsApp Fallback Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-md flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-full bg-tertiary flex items-center justify-center text-on-tertiary shadow-sm">
+<span class="material-symbols-outlined text-headline-md">chat</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-tag text-label-tag uppercase tracking-widest text-tertiary">Quick Audio Voice Note</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Prefer WhatsApp?</h3>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            If your network is patchy in the field or voice streaming disconnects, you can send a voice note directly over WhatsApp anytime.
+          </p>
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+<span class="font-label-tag text-label-tag uppercase text-on-surface-variant">Direct Grievance Channel</span>
+<span class="font-headline-sm text-headline-sm text-tertiary font-bold tracking-wide">+15551789833</span>
+<span class="font-label-md text-label-md text-on-surface-variant">24/7 Automated Multilingual Listener</span>
+</div>
+<a class="w-full min-h-12 px-space-md py-space-sm rounded bg-tertiary text-on-tertiary font-label-lg text-label-lg uppercase tracking-wider flex items-center justify-center gap-space-sm shadow-sm hover:bg-tertiary-container transition-all" href="https://wa.me/15551789833?text=Namaste%20Kisan%20Saathi%2C%20I%20have%20an%20agricultural%20grievance." rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-body-lg">arrow_outward</span>
+<span>Chat on WhatsApp</span>
+</a>
+<div class="pt-space-xs flex items-center justify-between text-on-surface-variant font-label-md">
+<span>Avg Response: &lt; 2 mins</span>
+<span class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-body-sm">done_all</span> Official Bot
+            </span>
+</div>
+</div>
+<!-- Pastoral Photo Context Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden flex flex-col">
+<div class="relative w-full h-48 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="An Indian farmer in a sunlit rural agricultural field wearing traditional pastoral attire, holding a smartphone near ear while inspecting crop canal irrigation water under warm golden hour sunlight, rustic documentary photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_p1p1Fe2cxxklvvLcz2cgW2CaDUm9IXO8th3MsIwz3KnVRX1Ll0Rlxbo1ULN-bCJZXNpx16XBCBUuDDQNtG95O2bY_R_87GnUWRMj9tQCEuEd7KMMKAtgcLYo91cJXovz0c35mvJjRfsrTS_HwQCIbjHsEtn0K6Arrwaw4zaYHMwyqNWtL2CTiB4qcMFS6Cv0nZG7pkCpNv3S8eMWfAXQE4Fu0EQETA7CzRXBk38"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/20 to-transparent"></div>
+<div class="absolute bottom-space-md left-space-md right-space-md text-surface-container-lowest">
+<span class="font-label-tag text-label-tag uppercase tracking-widest text-secondary-fixed">Voice To Action</span>
+<p class="font-headline-sm text-headline-sm leading-tight">Your voice is translated into formal block-level administrative files.</p>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-xs bg-surface-container-low">
+<div class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant">
+<span>Transcriptions Today</span>
+<span class="font-bold text-primary">1,482 calls</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-full w-4/5"></div>
+</div>
+<span class="font-label-tag text-label-tag text-on-surface-variant text-right">98.4% Vernacular Recognition Accuracy</span>
+</div>
+</div>
+<!-- Practical Voice Tips Card -->
+<div class="bg-surface-container-high p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<span class="font-label-tag text-label-tag uppercase tracking-widest text-primary font-bold">Call Recommendations</span>
+<ul class="flex flex-col gap-space-xs text-on-surface font-body-sm">
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-body-md mt-0.5">location_on</span>
+<span>Mention your <strong>Taluka/Tehsil</strong> and <strong>Village name</strong> clearly.</span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-body-md mt-0.5">water_drop</span>
+<span>Specify grievance category (e.g. Canal water, PM-KISAN, Seed quality, Power cut).</span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-body-md mt-0.5">volume_mute</span>
+<span>Step away from heavy tractor machinery for clear audio intake.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive JavaScript for Call Simulation & Language Toggling -->
+<script>
+    (function() {
+      const btnStart = document.getElementById('btn-start-call');
+      const btnReset = document.getElementById('btn-reset-call');
+      const btnText = document.getElementById('btn-text');
+      const micIcon = document.getElementById('call-mic-icon');
+      const statusLabel = document.getElementById('call-status-label');
+      const transcriptNote = document.getElementById('live-transcription-note');
+      const timerDisplay = document.getElementById('timer-display');
+      const freqBars = document.querySelectorAll('.bar-freq');
+      const pulseOuter = document.getElementById('pulse-outer');
+      
+      let isCalling = false;
+      let callSeconds = 0;
+      let timerInterval = null;
+      let waveInterval = null;
+
+      const langButtons = document.querySelectorAll('.lang-toggle-btn');
+      langButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          langButtons.forEach(b => {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-container-lowest', 'text-on-surface');
+          });
+          this.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+          this.classList.add('bg-primary', 'text-on-primary');
+        });
+      });
+
+      function startCall() {
+        isCalling = true;
+        btnText.textContent = "Listening... Tap to End";
+        statusLabel.textContent = "Live";
+        statusLabel.classList.remove('text-secondary-fixed');
+        statusLabel.classList.add('text-error-container');
+        pulseOuter.classList.remove('hidden');
+        transcriptNote.textContent = "Listening to your spoken grievance... 'माझ्या शेतात कॅनॉलचे पाणी पोहोचत नाही...'";
+        
+        callSeconds = 0;
+        timerInterval = setInterval(() => {
+          callSeconds++;
+          const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+          const secs = String(callSeconds % 60).padStart(2, '0');
+          timerDisplay.textContent = `${mins}:${secs}`;
+        }, 1000);
+
+        waveInterval = setInterval(() => {
+          freqBars.forEach(bar => {
+            const h = Math.floor(Math.random() * 24) + 6;
+            bar.style.height = `${h}px`;
+          });
+        }, 180);
+      }
+
+      function stopCall() {
+        isCalling = false;
+        btnText.textContent = "Start Speaking";
+        statusLabel.textContent = "Completed";
+        statusLabel.classList.remove('text-error-container');
+        statusLabel.classList.add('text-tertiary-fixed');
+        transcriptNote.textContent = "✓ Call recorded successfully. Grievance Reference #KS-84920 issued via SMS.";
+        
+        clearInterval(timerInterval);
+        clearInterval(waveInterval);
+        freqBars.forEach(bar => bar.style.height = '12px');
+      }
+
+      btnStart.addEventListener('click', () => {
+        if (!isCalling) {
+          startCall();
+        } else {
+          stopCall();
+        }
+      });
+
+      btnReset.addEventListener('click', () => {
+        stopCall();
+        statusLabel.textContent = "Ready";
+        statusLabel.classList.remove('text-tertiary-fixed');
+        statusLabel.classList.add('text-secondary-fixed');
+        timerDisplay.textContent = "00:00";
+        transcriptNote.textContent = '"Press Start Speaking to initiate direct distress audio call..."';
+      });
+    })();
+  </script>
+</div></main><footer class="w-full bg-inverse-surface text-inverse-on-surface py-space-xl"><div class="max-w-7xl mx-auto px-margin"><div class="grid grid-cols-1 md:grid-cols-12 gap-gutter pb-space-xl"><div class="md:col-span-5 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><div class="p-space-xs rounded-full bg-surface-container-lowest/10"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCB1la4bGAL_CdDqNLDSE-9WHyvkA1IpB0oi3MC2qvFSdOzyOJH-2avHGCrCWsEf513txaThQpHoXmCfrpcPn7QVPKX3VM5PW2Wa8ErAmwyxLs96OREc4rNh1bzmvcPwuWoXdE7yP_7pEqTdze4aAUTlteroxLjXDCOa1yC5H-JSVCBAKnTY7Vpj09AXTzaw2ZYL7wboOfkrgSAf8Hp3yHDW3xCZtd1U8ZdpKdcR1E"/></div><span class="font-headline-sm text-headline-sm text-surface-container-lowest">Kisan Saathi</span></div><p class="font-body-sm text-body-sm text-surface-variant max-w-sm">Dedicated assistance and vernacular voice transcriptions bridging local agrarian distress with accessible administrative pathways.</p><div class="bg-surface-container-lowest/5 rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="font-label-tag text-label-tag uppercase tracking-widest text-secondary-fixed mb-space-xs">Assistance Helpline</div><div class="font-headline-sm text-headline-sm text-surface-container-lowest mb-space-xs">+91 98765 43210</div><div class="font-body-sm text-body-sm text-surface-variant">WhatsApp Support: +15551789833</div><div class="font-label-md text-label-md text-secondary-fixed-dim mt-space-xs">Call or WhatsApp us to report a problem anytime</div></div></div><div class="md:col-span-3 flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-surface-container-lowest mb-space-xs">Agrarian Access</span><nav class="flex flex-col gap-space-xs" data-active-classes="text-secondary-fixed font-bold"><a class="font-body-md text-body-md text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="report-grievance" href="#">Report Grievance</a><a class="font-body-md text-body-md text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="track-status" href="#">Track Status</a><a aria-current="page" class="transition-colors text-secondary-fixed font-bold" data-path="voice-call" href="#">Voice IVR Guide</a><a class="font-body-md text-body-md text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="staff-admin" href="#">Staff Portal</a></nav></div><div class="md:col-span-4 flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-surface-container-lowest mb-space-xs">Vernacular Selection</span><div class="flex flex-wrap gap-space-xs mb-space-md"><button class="px-space-md py-space-xs bg-surface-container-lowest/10 text-surface-container-lowest rounded-lg font-label-md text-label-md hover:bg-surface-container-lowest/20 transition-colors" type="button">English</button><button class="px-space-md py-space-xs bg-surface-container-lowest/10 text-surface-container-lowest rounded-lg font-label-md text-label-md hover:bg-surface-container-lowest/20 transition-colors" type="button">हिन्दी (Hindi)</button><button class="px-space-md py-space-xs bg-surface-container-lowest/10 text-surface-container-lowest rounded-lg font-label-md text-label-md hover:bg-surface-container-lowest/20 transition-colors" type="button">मराठी (Marathi)</button></div><span class="font-headline-sm text-headline-sm text-surface-container-lowest mb-space-xs">Legal &amp; Help</span><nav class="flex flex-col gap-space-xs" data-active-classes="text-secondary-fixed font-bold"><a class="font-body-sm text-body-sm text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="font-body-sm text-body-sm text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><a class="font-body-sm text-body-sm text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="support" href="#">Citizen Support Desk</a></nav></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md bg-surface-container-lowest/5 rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><p class="font-body-sm text-body-sm text-surface-variant text-center md:text-left">Official Notice: Kisan Saathi is an assistance and grievance transcription tool, not a government body.</p><p class="font-label-md text-label-md text-surface-dim text-center md:text-right">© 2024 Kisan Saathi. All rights reserved.</p></div></div></footer></body></html>

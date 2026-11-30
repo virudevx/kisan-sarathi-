@@ -1,0 +1,123 @@
+id: IRRIGATION_WATER
+display_names:
+  mr: सिंचन आणि पाणी पुरवठा तक्रार
+  hi: सिंचाई और जल आपूर्ति शिकायत
+  en: Irrigation & Water Supply Grievance
+keywords:
+  mr:
+    - सिंचन
+    - कालवा
+    - पाणी पुरवठा
+    - पाटबंधारे
+    - टेल एंड
+    - उपसा जलसिंचन
+    - पाण्याचे आवर्तन
+    - पाणी गळती
+  hi:
+    - सिंचाई
+    - नहर
+    - पानी की आपूर्ति
+    - टेल एंड
+    - जल संसाधन
+    - नलकूप
+    - पानी नहीं पहुंचा
+    - रिसाव
+  en:
+    - irrigation
+    - canal
+    - water supply
+    - canal rotation
+    - tail end
+    - lift irrigation
+    - water leakage
+    - blocked canal
+required_slots:
+  - key: farmer_name
+    type: string
+    followup_question:
+      mr: आपले पूर्ण नाव काय आहे?
+      hi: आपका पूरा नाम क्या है?
+      en: What is your full name?
+    evidence_hint: Identity document
+    extraction_hint: Complainant name
+  - key: district
+    type: string
+    followup_question:
+      mr: आपला जिल्हा कोणता आहे?
+      hi: आपका जिला कौन सा है?
+      en: Which district are you from?
+    evidence_hint: District of affected agricultural land
+    extraction_hint: District name
+  - key: taluka
+    type: string
+    followup_question:
+      mr: आपला तालुका कोणता आहे?
+      hi: आपकी तहसील / तालुका कौन सी है?
+      en: What is your taluka / tehsil?
+    evidence_hint: Taluka of affected land
+    extraction_hint: Taluka name
+  - key: village
+    type: string
+    followup_question:
+      mr: आपले गाव कोणते आहे?
+      hi: आपका गाँव कौन सा है?
+      en: What is your village name?
+    evidence_hint: Village where irrigation failure occurred
+    extraction_hint: Village name
+  - key: problem_description
+    type: string
+    followup_question:
+      mr: सिंचनाबाबत नेमकी काय समस्या उद्भवली आहे?
+      hi: सिंचाई के पानी को लेकर क्या समस्या उत्पन्न हुई है?
+      en: What exact irrigation issue are you experiencing?
+    evidence_hint: Description of canal blockage, dry canal, or motor failure
+    extraction_hint: Nature of irrigation grievance
+  - key: water_source
+    type: string
+    followup_question:
+      mr: पाण्याचा मुख्य स्त्रोत कोणता आहे (उदा. कालवा, नदी, विहीर, पाझर तलाव)?
+      hi: पानी का मुख्य स्रोत क्या है (जैसे नहर, नदी, सरकारी नलकूप, बांध)?
+      en: What is the primary water source (e.g. canal, river, tubewell, reservoir)?
+    evidence_hint: Irrigation source type
+    extraction_hint: Water source classification
+  - key: issue_type
+    type: string
+    followup_question:
+      mr: समस्येचे स्वरूप काय आहे (उदा. पाणी न मिळणे, कालवा फुटणे, आवर्तन चुकणे)?
+      hi: समस्या किस प्रकार की है (जैसे पानी न आना, नहर टूटना, समय पर न मिलना)?
+      en: What type of issue is this (e.g. no water at tail end, canal breach, missed rotation)?
+    evidence_hint: Specific breach or supply failure category
+    extraction_hint: Issue classification
+  - key: since_when
+    type: string
+    followup_question:
+      mr: ही समस्या केव्हापासून चालू आहे?
+      hi: यह समस्या कब से बनी हुई है?
+      en: Since when has this irrigation issue persisted?
+    evidence_hint: Date or duration of disruption
+    extraction_hint: Duration string
+optional_slots:
+  - key: scheme_or_canal_name
+    type: string
+    followup_question:
+      mr: कालव्याचे किंवा सिंचन योजनेचे नाव काय आहे?
+      hi: नहर या सिंचाई योजना का नाम क्या है?
+      en: What is the name of the canal or irrigation scheme?
+    evidence_hint: Canal / minor name or project code
+    extraction_hint: Irrigation canal identifier
+  - key: area_affected
+    type: string
+    followup_question:
+      mr: यामुळे किती एकर किंवा हेक्टर शेतीचे नुकसान होत आहे?
+      hi: इससे लगभग कितने एकड़ या हेक्टेयर क्षेत्र प्रभावित है?
+      en: How many acres or hectares of land are affected?
+    evidence_hint: Acreage affected
+    extraction_hint: Area measurement
+  - key: when_it_happened
+    type: string
+    followup_question:
+      mr: पाणी पुरवठा नेमका कधी खंडित झाला?
+      hi: पानी की आपूर्ति किस दिन बंद हुई थी?
+      en: Exactly when was the water supply interrupted?
+    evidence_hint: Specific disruption date
+    extraction_hint: Disruption date

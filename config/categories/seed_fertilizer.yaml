@@ -1,0 +1,141 @@
+id: SEED_FERTILIZER
+display_names:
+  mr: बियाणे आणि खते तक्रार
+  hi: बीज और उर्वरक शिकायत
+  en: Seeds & Fertilizers Grievance
+keywords:
+  mr:
+    - बियाणे
+    - खत
+    - बनावट बियाणे
+    - उगवण झाली नाही
+    - युरिया
+    - डीएपी
+    - कीटकनाशक
+    - बोगस खत
+  hi:
+    - बीज
+    - खाद
+    - नकली बीज
+    - अंकुरण नहीं हुआ
+    - यूरिया
+    - डीएपी
+    - कीटनाशक
+    - अमानक खाद
+  en:
+    - seed
+    - seeds
+    - fertilizer
+    - fertilizers
+    - fake seeds
+    - germination failure
+    - urea
+    - dap
+    - pesticide
+    - spurious fertilizer
+required_slots:
+  - key: farmer_name
+    type: string
+    followup_question:
+      mr: आपले पूर्ण नाव काय आहे?
+      hi: आपका पूरा नाम क्या है?
+      en: What is your full name?
+    evidence_hint: Aadhaar card or identity document
+    extraction_hint: Look for farmer name or applicant name
+  - key: district
+    type: string
+    followup_question:
+      mr: आपला जिल्हा कोणता आहे?
+      hi: आपका जिला कौन सा है?
+      en: Which district are you from?
+    evidence_hint: Mentioned on purchase receipt or Aadhaar
+    extraction_hint: Extract Indian district name
+  - key: taluka
+    type: string
+    followup_question:
+      mr: आपला तालुका कोणता आहे?
+      hi: आपकी तहसील / तालुका कौन सी है?
+      en: What is your taluka / tehsil?
+    evidence_hint: Mentioned on address or receipt
+    extraction_hint: Extract taluka or tehsil name
+  - key: village
+    type: string
+    followup_question:
+      mr: आपले गाव कोणते आहे?
+      hi: आपका गाँव कौन सा है?
+      en: What is your village name?
+    evidence_hint: Mentioned on address or receipt
+    extraction_hint: Extract village name
+  - key: problem_description
+    type: string
+    followup_question:
+      mr: बियाणे किंवा खताबद्दल नेमकी काय समस्या आली आहे ते थोडक्यात सांगा.
+      hi: बीज या खाद से संबंधित क्या समस्या आई है, कृपया संक्षेप में बताएं।
+      en: Please briefly describe the exact issue faced with the seed or fertilizer.
+    evidence_hint: Detailed description of defect or poor germination
+    extraction_hint: Summary of grievance
+  - key: product_name
+    type: string
+    followup_question:
+      mr: बियाणे किंवा खताचे नाव / ब्रँड काय आहे?
+      hi: बीज या खाद का नाम / ब्रांड क्या है?
+      en: What is the product name or brand of the seed/fertilizer?
+    evidence_hint: Visible on packet, bag, or bill
+    extraction_hint: Brand or product name
+  - key: seller_shop
+    type: string
+    followup_question:
+      mr: आपण हे उत्पादन कोणत्या कृषी केंद्रातून / दुकानातून खरेदी केले?
+      hi: आपने यह किस कृषि केंद्र या दूकान से खरीदा था?
+      en: Which Krishi Kendra or shop did you purchase this from?
+    evidence_hint: Store header or seal on purchase receipt
+    extraction_hint: Merchant / retailer name
+  - key: purchase_date
+    type: string
+    followup_question:
+      mr: आपण हे कधी खरेदी केले होते?
+      hi: आपने इसे किस तारीख को खरीदा था?
+      en: On what date did you purchase this?
+    evidence_hint: Date on the cash memo or receipt
+    extraction_hint: Date of purchase
+optional_slots:
+  - key: company
+    type: string
+    followup_question:
+      mr: उत्पादन बनवणाऱ्या कंपनीचे नाव माहित आहे का?
+      hi: क्या उत्पादक कंपनी का नाम पता है?
+      en: Do you know the manufacturer / company name?
+    evidence_hint: Manufacturing company name on label
+    extraction_hint: Manufacturer name
+  - key: batch_number
+    type: string
+    followup_question:
+      mr: पाकिटावर किंवा बिलावर बॅच नंबर दिला आहे का?
+      hi: क्या पैकेट या बिल पर बैच नंबर लिखा है?
+      en: Is there a batch number on the packet or bill?
+    evidence_hint: Batch number printed on packaging or tag
+    extraction_hint: Alphanumeric batch/lot identifier
+  - key: receipt_available
+    type: boolean
+    followup_question:
+      mr: आपल्याकडे खरेदीची पावती किंवा बिल आहे का?
+      hi: क्या आपके पास खरीद की रसीद या पक्का बिल है?
+      en: Do you have the purchase receipt or cash memo?
+    evidence_hint: Photo of cash memo or tax invoice
+    extraction_hint: Availability of purchase bill
+  - key: problem_after_sowing
+    type: string
+    followup_question:
+      mr: पेरणीनंतर किती दिवसांनी समस्या लक्षात आली?
+      hi: बुवाई के कितने दिन बाद समस्या सामने आई?
+      en: How many days after sowing did the issue appear?
+    evidence_hint: Crop status notes
+    extraction_hint: Observation period after sowing
+  - key: when_it_happened
+    type: string
+    followup_question:
+      mr: ही घटना नेमकी कधी घडली?
+      hi: यह घटना किस समय या तारीख को हुई?
+      en: When exactly did this incident occur?
+    evidence_hint: Approximate date of observation
+    extraction_hint: Incident timestamp or date

@@ -1,0 +1,131 @@
+id: CROP_INSURANCE
+display_names:
+  mr: पीक विमा तक्रार (PMFBY)
+  hi: फसल बीमा शिकायत (PMFBY)
+  en: Crop Insurance Grievance (PMFBY)
+keywords:
+  mr:
+    - पीक विमा
+    - विमा भरपाई
+    - नुकसान भरपाई
+    - पीएमएफबीवाय
+    - क्लेम
+    - विमा कंपनी
+    - सर्वेक्षण
+    - ७२ तास
+  hi:
+    - फसल बीमा
+    - बीमा दावा
+    - क्लेम
+    - पीएमएफबीवाई
+    - मुआवजा
+    - बीमा कंपनी
+    - सर्वे
+    - 72 घंटे
+  en:
+    - crop insurance
+    - insurance claim
+    - pmfby
+    - compensation
+    - claim rejected
+    - claim delayed
+    - survey pending
+    - 72 hours
+required_slots:
+  - key: farmer_name
+    type: string
+    followup_question:
+      mr: आपले पूर्ण नाव काय आहे?
+      hi: आपका पूरा नाम क्या है?
+      en: What is your full name?
+    evidence_hint: Name on bank passbook or insurance policy
+    extraction_hint: Policyholder name
+  - key: district
+    type: string
+    followup_question:
+      mr: आपला जिल्हा कोणता आहे?
+      hi: आपका जिला कौन सा है?
+      en: Which district are you from?
+    evidence_hint: District as recorded in insurance application
+    extraction_hint: District name
+  - key: taluka
+    type: string
+    followup_question:
+      mr: आपला तालुका कोणता आहे?
+      hi: आपकी तहसील / तालुका कौन सी है?
+      en: What is your taluka / tehsil?
+    evidence_hint: Taluka on application form
+    extraction_hint: Taluka name
+  - key: village
+    type: string
+    followup_question:
+      mr: आपले गाव कोणते आहे?
+      hi: आपका गाँव कौन सा है?
+      en: What is your village name?
+    evidence_hint: Village on land record or insurance acknowledgment
+    extraction_hint: Village name
+  - key: problem_description
+    type: string
+    followup_question:
+      mr: पीक विम्याबाबत काय अडचण आली आहे ते सांगा.
+      hi: फसल बीमा से जुड़ी क्या समस्या आ रही है, कृपया बताएं।
+      en: What issue are you facing regarding your crop insurance?
+    evidence_hint: Nature of claim dispute or delay
+    extraction_hint: Grievance summary
+  - key: crop
+    type: string
+    followup_question:
+      mr: विम्यात कोणत्या पिकाचा समावेश आहे?
+      hi: बीमा किस फसल के लिए कराया गया था?
+      en: Which crop was insured?
+    evidence_hint: Insured crop mentioned on policy certificate
+    extraction_hint: Crop name (e.g. soybean, cotton)
+  - key: season
+    type: string
+    followup_question:
+      mr: हा कोणत्या हंगामाचा विमा आहे (खरीप की रब्बी)?
+      hi: यह किस मौसम का बीमा है (खरीफ या रबी)?
+      en: Which cropping season is this for (Kharif or Rabi)?
+    evidence_hint: Season mentioned on insurance slip
+    extraction_hint: Kharif or Rabi
+  - key: loss_date
+    type: string
+    followup_question:
+      mr: पिकाचे नुकसान कोणत्या तारखेला झाले?
+      hi: फसल का नुकसान किस तारीख को हुआ था?
+      en: On what date did the crop damage occur?
+    evidence_hint: Date of calamity or loss intimation
+    extraction_hint: Date of loss
+optional_slots:
+  - key: loss_reported
+    type: boolean
+    followup_question:
+      mr: आपण ७२ तासांच्या आत विमा कंपनी किंवा ॲपवर पूर्वसूचना दिली आहे का?
+      hi: क्या आपने 72 घंटे के भीतर बीमा कंपनी या क्रॉप इंश्योरेंस ऐप पर सूचना दी थी?
+      en: Did you report the loss within 72 hours via the app or toll-free number?
+    evidence_hint: Screenshot of Crop Insurance App intimation or SMS
+    extraction_hint: Loss intimation status
+  - key: application_or_claim_number
+    type: string
+    followup_question:
+      mr: आपल्याकडे अर्ज क्रमांक किंवा पावती क्रमांक आहे का?
+      hi: क्या आपके पास आवेदन संख्या या पॉलिसी/दावा संख्या है?
+      en: Do you have an application number, policy number, or claim number?
+    evidence_hint: Application reference on acknowledgment slip
+    extraction_hint: Policy / application reference number
+  - key: bank_or_insurer
+    type: string
+    followup_question:
+      mr: विमा कोणत्या बँकेतून भरला किंवा कोणत्या विमा कंपनीचा आहे?
+      hi: बीमा किस बैंक से कटा या किस बीमा कंपनी का था?
+      en: Which bank branch or insurance company was the premium paid to?
+    evidence_hint: Bank debit entry or insurance company name
+    extraction_hint: Insurer or bank name
+  - key: when_it_happened
+    type: string
+    followup_question:
+      mr: ही अडचण केव्हापासून चालू आहे?
+      hi: यह समस्या कब से चल रही है?
+      en: Since when have you been facing this issue?
+    evidence_hint: Timeline of interaction with insurance desk
+    extraction_hint: Timeline reference

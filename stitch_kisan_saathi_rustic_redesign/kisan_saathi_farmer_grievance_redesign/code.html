@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;700&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-container":"#bef1c3","inverse-surface":"#382e28","tertiary-fixed-dim":"#a0d3a7","secondary-fixed":"#ffe083","error":"#ba1a1a","on-primary-fixed-variant":"#7f2a1e","primary-fixed":"#ffdad4","primary-fixed-dim":"#ffb4a8","on-tertiary-fixed":"#00210b","background":"#fff8f5","secondary-fixed-dim":"#e5c456","surface-container-low":"#fff1e9","surface-container-high":"#f6e5db","on-secondary-container":"#755e00","primary":"#893125","on-surface-variant":"#56423f","on-error":"#ffffff","tertiary":"#295735","inverse-primary":"#ffb4a8","on-tertiary":"#ffffff","on-primary-container":"#ffddd8","on-secondary-fixed":"#231b00","tertiary-fixed":"#bbefc1","secondary":"#735c00","on-tertiary-fixed-variant":"#22502e","surface-bright":"#fff8f5","inverse-on-surface":"#ffede3","surface-container-lowest":"#ffffff","surface":"#fff8f5","primary-container":"#a8483a","on-secondary":"#ffffff","surface-variant":"#f0dfd5","on-error-container":"#93000a","outline-variant":"#dcc0bc","surface-tint":"#9e4133","on-primary":"#ffffff","surface-container-highest":"#f0dfd5","surface-container":"#fcebe0","on-background":"#221a14","on-surface":"#221a14","tertiary-container":"#42704b","on-secondary-fixed-variant":"#564500","on-primary-fixed":"#410100","error-container":"#ffdad6","surface-dim":"#e8d7cd","outline":"#89726e","secondary-container":"#fdda6a"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{margin:"2rem","space-md":"1rem","space-xs":"0.25rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xl":"2.5rem",gutter:"1.5rem"},fontFamily:{"display-hero":["Domine"],"label-tag":["Domine"],subheading:["Domine"],"headline-lg":["Domine"],"label-lg":["\"Source Sans 3\""],"body-md":["\"Source Sans 3\""],"headline-lg-mobile":["Domine"],"body-sm":["\"Source Sans 3\""],"display-hero-mobile":["Domine"],"headline-sm":["Domine"],"label-md":["\"Source Sans 3\""],"body-lg":["\"Source Sans 3\""],"headline-md":["Domine"]},fontSize:{"display-hero":["48px",{lineHeight:"56px",letterSpacing:"-0.01em",fontWeight:"700"}],"label-tag":["11px",{lineHeight:"14px",letterSpacing:"0.08em",fontWeight:"700"}],subheading:["18px",{lineHeight:"26px",fontWeight:"400"}],"headline-lg":["36px",{lineHeight:"44px",fontWeight:"700"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.06em",fontWeight:"700"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg-mobile":["26px",{lineHeight:"34px",fontWeight:"700"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"display-hero-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"32px",fontWeight:"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter"><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="bg-surface-container-high text-on-surface font-bold rounded-lg"><a class="px-space-sm py-space-xs font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="report-grievance" href="#">Report Grievance</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="track-status" href="#">Track Status</a></nav><div class="flex items-center justify-center"><a class="flex flex-col md:flex-row items-center gap-space-sm group text-decoration-none" data-path="home" href="#"><div class="relative flex items-center justify-center p-space-xs rounded-full bg-surface-container shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCB1la4bGAL_CdDqNLDSE-9WHyvkA1IpB0oi3MC2qvFSdOzyOJH-2avHGCrCWsEf513txaThQpHoXmCfrpcPn7QVPKX3VM5PW2Wa8ErAmwyxLs96OREc4rNh1bzmvcPwuWoXdE7yP_7pEqTdze4aAUTlteroxLjXDCOa1yC5H-JSVCBAKnTY7Vpj09AXTzaw2ZYL7wboOfkrgSAf8Hp3yHDW3xCZtd1U8ZdpKdcR1E"/></div><div class="flex flex-col text-center md:text-left"><span class="font-headline-sm text-headline-sm text-primary group-hover:text-primary-container transition-colors leading-none">Kisan Saathi</span><span class="font-label-tag text-label-tag tracking-widest text-on-surface-variant uppercase mt-space-xs">Agrarian Grievance Support</span></div></a></div><div class="flex items-center gap-space-md"><nav class="hidden xl:flex items-center gap-space-lg" data-active-classes="bg-surface-container-high text-on-surface font-bold rounded-lg"><a class="px-space-sm py-space-xs font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="voice-call" href="#">Voice Call</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="staff-admin" href="#">Staff Admin</a></nav><div class="hidden sm:flex items-center bg-surface-container-low rounded-lg p-space-xs"><button class="px-space-sm py-space-xs font-label-md text-label-md rounded bg-surface text-primary shadow-[0_1px_8px_rgba(0,0,0,0.04)]" type="button">EN</button><button class="px-space-sm py-space-xs font-label-md text-label-md rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">हिन्दी</button><button class="px-space-sm py-space-xs font-label-md text-label-md rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">मराठी</button></div><a class="inline-flex items-center justify-center px-space-lg py-space-sm bg-secondary-container text-on-secondary-container font-label-lg text-label-lg uppercase rounded-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all" data-path="report-grievance" href="#">Report</a></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
+<!-- ========================================================================= -->
+<!-- 1. HERO SECTION (Full-bleed rustic farmstead photo under translucent shell) -->
+<!-- ========================================================================= -->
+<section class="relative w-full overflow-hidden bg-inverse-surface -mt-20 pt-20">
+<!-- Background Image with Dark Golden-Hour Vignette -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-1000 scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4r5hul7cT1-4PO8Xapecm-DKxW6kOjNAUef49Z_-kvMNWHnmX-lL9cMRjMHJeWGT_-ryt7LhSTv8oFYT_vwtUHves0_uzGowzguglCOWw1_lNQWIQngZ9ryoil8PK_0YRiVFiFhhwIRhEmjit5yg4eplVC075Zpu-aLQEjMYMxbclUS_pSrGqOZdLkSTspQrIj2TGEZ2tTfQGRNtzPemxyYza0D7YHYttbivf_yA');">
+</div>
+<!-- Warm Linocut & Grain Wood-Smoke Scrim -->
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface via-inverse-surface/75 to-inverse-surface/60 mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-radial from-transparent via-inverse-surface/30 to-inverse-surface/90"></div>
+<div class="relative max-w-7xl mx-auto px-margin pt-space-xl pb-24 md:py-32 flex flex-col items-center text-center">
+<!-- Overline Tagline in Small Letter-Spaced Slab Serif -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded bg-secondary-container/90 text-on-secondary-container shadow-sm mb-space-md">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">nature_people</span>
+<span class="font-label-tag text-label-tag tracking-widest uppercase">Maharashtra &amp; Pan-India Farmer Grievance Helpline</span>
+</div>
+<!-- Main Headline: Domine Slab Serif -->
+<h1 class="font-headline-lg md:font-display-hero text-headline-lg md:text-display-hero text-inverse-on-surface max-w-4xl tracking-tight leading-tight mb-space-md drop-shadow">
+        Every farmer’s voice matters. Speak or message, and we will guide you to the right office.
+      </h1>
+<!-- Subtitle -->
+<p class="font-subheading text-subheading text-surface-container-high max-w-2xl leading-relaxed mb-space-lg">
+        Voice-first AI transcription in Marathi, Hindi &amp; English for Seeds, Fertilizers, PM-KISAN, Irrigation &amp; Crop Insurance.
+      </p>
+<!-- Primary & Secondary Rustic CTAs -->
+<div class="flex flex-col sm:flex-row items-center gap-space-md w-full sm:w-auto">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-space-sm px-space-xl py-3 rounded-lg bg-[#D9B84C] text-[#3E342D] font-label-lg text-label-lg uppercase tracking-wider shadow-md hover:bg-[#e2c45e] active:translate-x-[1px] active:translate-y-[1px] transition-all" href="#report-interactive">
+<span class="material-symbols-outlined text-xl">assignment_add</span>
+<span>Report a Grievance</span>
+</a>
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-space-sm px-space-lg py-3 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg uppercase tracking-wider shadow-md hover:bg-primary transition-all group" onclick="startVoiceGreeting()" type="button">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">mic</span>
+<span>Speak Now</span>
+<span class="text-xs bg-surface-container-lowest/20 px-2 py-0.5 rounded text-surface-container-lowest font-mono">EN / हि / म</span>
+</button>
+</div>
+<!-- Quick Audio Prompt Pill -->
+<div class="mt-space-lg flex items-center gap-space-sm text-surface-variant font-label-md text-label-md">
+<span class="inline-block w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-ping"></span>
+<span>IVR Voice Assistant Toll-Free: <strong>+91 98765 43210</strong> (24x7 Gramin Dial-in)</span>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- 2. HONESTY GUARANTEE RIBBON (Warm textured paper banner + engraved seal) -->
+<!-- ========================================================================= -->
+<section class="w-full bg-secondary-fixed/30 shadow-[0_2px_8px_rgba(0,0,0,0.04)] py-space-sm">
+<div class="max-w-6xl mx-auto px-margin flex flex-col md:flex-row items-center justify-center gap-space-md text-center md:text-left">
+<div class="flex items-center gap-space-sm shrink-0">
+<!-- Engraved Seal Stamp -->
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shadow-inner text-primary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Pledge of Integrity</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl leading-snug">
+<strong class="text-primary font-bold">Honesty Guarantee:</strong> Registration creates an internal Kisan Saathi ID only — never claimed as an official government submission without staff verification.
+      </p>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- 3. 'WHAT CAN WE HELP WITH?' CATEGORY STRIP (Woodcut linocut style cards) -->
+<!-- ========================================================================= -->
+<section class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-7xl mx-auto px-margin">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row items-baseline justify-between mb-space-lg">
+<div>
+<span class="font-label-tag text-label-tag text-primary uppercase tracking-widest block mb-1">Agrarian Redressal Catalog</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">What Can We Help With?</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md mt-2 md:mt-0">
+          Hand-vetted administrative routes for district agricultural officers, Krishi Vigyan Kendras, and block development benches.
+        </p>
+</div>
+<!-- 5 Hand-Engraved Line Art Style Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Category 1: Seeds & Fertilizer -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-space-sm group-hover:scale-105 transition-transform">
+<svg class="w-8 h-8 stroke-current fill-none stroke-[1.5]" viewbox="0 0 48 48">
+<!-- Sprout and seed bag etching motif -->
+<path d="M24 40V24M24 24C24 16 16 14 12 14C12 22 20 24 24 24ZM24 24C24 16 32 14 36 14C36 22 28 24 24 24Z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M10 40H38" stroke-linecap="round"></path>
+<path d="M14 44H34" stroke-linecap="round"></path>
+<circle cx="24" cy="8" fill="currentColor" r="2"></circle>
+</svg>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Seeds &amp; Fertilizer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Bogus or sub-standard seed germination, black-marketing of DAP &amp; Urea, dealer price tampering.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-primary font-label-md text-label-md group-hover:text-primary-container">
+<span>District Ag. Office</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</div>
+</div>
+<!-- Category 2: Crop Insurance (PMFBY) -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-lg bg-surface-container flex items-center justify-center text-tertiary mb-space-sm group-hover:scale-105 transition-transform">
+<svg class="w-8 h-8 stroke-current fill-none stroke-[1.5]" viewbox="0 0 48 48">
+<!-- Shield with wheat motif -->
+<path d="M24 6L10 12V24C10 32 16 39 24 42C32 39 38 32 38 24V12L24 6Z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M24 16V32M24 20L20 18M24 24L28 22M24 28L20 26M24 32L28 30" stroke-linecap="round"></path>
+</svg>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Crop Insurance</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              PMFBY localized claim rejections, 72-hour intimation disputes, taluka survey crop-cutting delays.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-tertiary font-label-md text-label-md group-hover:text-tertiary-container">
+<span>PMFBY Grievance</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</div>
+</div>
+<!-- Category 3: PM-KISAN Payment -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-lg bg-surface-container flex items-center justify-center text-secondary mb-space-sm group-hover:scale-105 transition-transform">
+<svg class="w-8 h-8 stroke-current fill-none stroke-[1.5]" viewbox="0 0 48 48">
+<!-- Passbook & Rupee etching motif -->
+<rect height="28" rx="2" stroke-linecap="round" width="32" x="8" y="10"></rect>
+<path d="M8 18H40M16 26H26M16 32H32" stroke-linecap="round"></path>
+<circle cx="32" cy="24" r="3" stroke-linecap="round"></circle>
+</svg>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">PM-KISAN Payment</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              eKYC stoppage, land seeding (Bhulekh) sync issues, bank DBT unlinking and installment hold-ups.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-secondary font-label-md text-label-md group-hover:text-on-secondary-container">
+<span>Direct Benefit Desk</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</div>
+</div>
+<!-- Category 4: Irrigation & Water -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-space-sm group-hover:scale-105 transition-transform">
+<svg class="w-8 h-8 stroke-current fill-none stroke-[1.5]" viewbox="0 0 48 48">
+<!-- Canal Sluice & Water Drip motif -->
+<path d="M12 8V40M36 8V40M12 16H36M12 28H36" stroke-linecap="round"></path>
+<path d="M24 20C24 20 20 25 20 27C20 29.2 21.8 31 24 31C26.2 31 28 29.2 28 27C28 25 24 20 24 20Z" fill="currentColor"></path>
+</svg>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Irrigation &amp; Water</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Canal water rotation delays, tail-end water deprivation, solar pump installation subsidies backlog.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-primary font-label-md text-label-md group-hover:text-primary-container">
+<span>Irrigation Board</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</div>
+</div>
+<!-- Category 5: Crop Damage & Disease -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-lg bg-surface-container flex items-center justify-center text-tertiary mb-space-sm group-hover:scale-105 transition-transform">
+<svg class="w-8 h-8 stroke-current fill-none stroke-[1.5]" viewbox="0 0 48 48">
+<!-- Leaf inspection & pest infestation motif -->
+<path d="M10 38C10 38 14 26 28 20C36 16.5 40 10 40 10C40 10 36 24 24 30C16 34 10 38 10 38Z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M22 23L16 28M28 20L27 15" stroke-linecap="round"></path>
+<circle cx="30" cy="28" fill="currentColor" r="2"></circle>
+<circle cx="34" cy="22" fill="currentColor" r="1.5"></circle>
+</svg>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Damage &amp; Pest</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Pink bollworm, unseasonal hail, flood siltation panchanama, and state disaster relief claims.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-tertiary font-label-md text-label-md group-hover:text-tertiary-container">
+<span>Panchanama Squad</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- 4. 'HOW IT WORKS' DARK RUSTIC SPLIT SECTION (#1E1A17 styling) -->
+<!-- ========================================================================= -->
+<section class="w-full bg-[#1E1A17] text-[#F1EFEA] py-space-xl relative overflow-hidden">
+<!-- Subtle Agrarian Etching Pattern in background -->
+<div class="max-w-7xl mx-auto px-margin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Left Side: Editorial Typography -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="inline-flex items-center gap-space-xs text-secondary-fixed">
+<span class="material-symbols-outlined text-base">route</span>
+<span class="font-label-tag text-label-tag uppercase tracking-widest">Procedural Clarity</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-[#F1EFEA] tracking-tight leading-tight">
+            How Kisan Saathi bridges the distance to the administrative bench.
+          </h2>
+<p class="font-body-md text-body-md text-surface-variant leading-relaxed">
+            Bureaucratic portals often lock out rural citizens through English terminology and convoluted file formats. We remove the linguistic barrier entirely through spoken vernacular notes and verifiable audit IDs.
+          </p>
+<div class="pt-space-sm">
+<a class="inline-flex items-center gap-space-sm px-space-xl py-3 rounded-lg bg-[#D9B84C] text-[#3E342D] font-label-lg text-label-lg uppercase tracking-wider shadow-md hover:bg-[#e2c45e] transition-all" href="#report-interactive">
+<span>Start Now</span>
+<span class="material-symbols-outlined text-lg">arrow_downward</span>
+</a>
+</div>
+</div>
+<!-- Right Side: 3 Numbered Steps with Circular Badges -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<!-- Step 1 -->
+<div class="flex items-start gap-space-md bg-surface-container-lowest/5 rounded-xl p-space-md shadow-sm hover:bg-surface-container-lowest/10 transition-colors">
+<div class="w-12 h-12 shrink-0 rounded-full bg-[#D9B84C] text-[#3E342D] flex items-center justify-center font-headline-md text-headline-md">
+              1
+            </div>
+<div>
+<span class="font-label-tag text-label-tag text-secondary-fixed uppercase tracking-wider block mb-1">Step 01 • Vernacular Intake</span>
+<h3 class="font-headline-sm text-headline-sm text-[#F1EFEA] mb-1">Speak or message in your native language</h3>
+<p class="font-body-md text-body-md text-surface-dim">
+                Record a voice note or type in Marathi (मराठी), Hindi (हिन्दी), or English. No bureaucratic jargon required — describe your crop or scheme problem naturally.
+              </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-start gap-space-md bg-surface-container-lowest/5 rounded-xl p-space-md shadow-sm hover:bg-surface-container-lowest/10 transition-colors">
+<div class="w-12 h-12 shrink-0 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline-md text-headline-md">
+              2
+            </div>
+<div>
+<span class="font-label-tag text-label-tag text-primary-fixed uppercase tracking-wider block mb-1">Step 02 • Evidence Collection</span>
+<h3 class="font-headline-sm text-headline-sm text-[#F1EFEA] mb-1">We ask the right questions and collect your photos</h3>
+<p class="font-body-md text-body-md text-surface-dim">
+                Our rule-guided assistant prompts for your Aadhaar-linked district, seed batch number, cash memo, or photo of wilted crops to make your case watertight.
+              </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex items-start gap-space-md bg-surface-container-lowest/5 rounded-xl p-space-md shadow-sm hover:bg-surface-container-lowest/10 transition-colors">
+<div class="w-12 h-12 shrink-0 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-headline-md text-headline-md">
+              3
+            </div>
+<div>
+<span class="font-label-tag text-label-tag text-tertiary-fixed uppercase tracking-wider block mb-1">Step 03 • Ground Routing</span>
+<h3 class="font-headline-sm text-headline-sm text-[#F1EFEA] mb-1">Receive an internal ID and exact verified portal steps</h3>
+<p class="font-body-md text-body-md text-surface-dim">
+                Get an instant tracking receipt (e.g. <code>KS-2024-MH-8491</code>) with the verified government office, phone numbers, and official Aaple Sarkar/PMFBY submission docket.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- 5. 'MORE FROM KISAN SAATHI' SCALLOPED / GEAR IMAGE BADGES SECTION -->
+<!-- ========================================================================= -->
+<section class="w-full bg-surface-container-high py-space-xl">
+<div class="max-w-7xl mx-auto px-margin text-center">
+<span class="font-label-tag text-label-tag text-primary uppercase tracking-widest block mb-space-xs">Omnichannel Channels</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-space-xl">More from Kisan Saathi</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Badge 1: Track Status -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col items-center text-center">
+<div class="relative w-28 h-28 mb-space-md flex items-center justify-center">
+<!-- Scalloped/Gear Outer SVG Accent -->
+<svg class="absolute inset-0 w-full h-full text-secondary-fixed fill-current animate-[spin_60s_linear_infinite]" viewbox="0 0 100 100">
+<path d="M50 0 C53 10 57 10 65 5 C70 14 74 15 82 13 C84 23 88 25 96 26 C95 36 98 39 100 50 C98 61 95 64 96 74 C88 75 84 77 82 87 C74 85 70 86 65 95 C57 90 53 90 50 100 C47 90 43 90 35 95 C30 86 26 85 18 87 C16 77 12 75 4 74 C5 64 2 61 0 50 C2 39 5 36 4 26 C12 25 16 23 18 13 C26 15 30 14 35 5 C43 10 47 10 50 0 Z"></path>
+</svg>
+<div class="relative w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-primary shadow-inner">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">manage_search</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Track Status</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mb-space-md flex-1">
+            Check your complaint's progress in real-time, view verified administrative stamps, and download draft panchanama dockets.
+          </p>
+<a class="px-space-lg py-2 rounded bg-[#D9B84C] text-[#3E342D] font-label-md text-label-md uppercase tracking-wider hover:bg-[#e2c45e] transition-colors" data-path="track-status" href="#">
+            Check Progress
+          </a>
+</div>
+<!-- Badge 2: Web Voice Call -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col items-center text-center">
+<div class="relative w-28 h-28 mb-space-md flex items-center justify-center">
+<svg class="absolute inset-0 w-full h-full text-primary-fixed fill-current animate-[spin_45s_linear_infinite_reverse]" viewbox="0 0 100 100">
+<path d="M50 0 C53 10 57 10 65 5 C70 14 74 15 82 13 C84 23 88 25 96 26 C95 36 98 39 100 50 C98 61 95 64 96 74 C88 75 84 77 82 87 C74 85 70 86 65 95 C57 90 53 90 50 100 C47 90 43 90 35 95 C30 86 26 85 18 87 C16 77 12 75 4 74 C5 64 2 61 0 50 C2 39 5 36 4 26 C12 25 16 23 18 13 C26 15 30 14 35 5 C43 10 47 10 50 0 Z"></path>
+</svg>
+<div class="relative w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-primary-container shadow-inner">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">phone_in_talk</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Web Voice Call</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mb-space-md flex-1">
+            Browser-based natural voice dialogue. Speak through phone microphone without installing separate apps or dialing out.
+          </p>
+<a class="px-space-lg py-2 rounded bg-[#D9B84C] text-[#3E342D] font-label-md text-label-md uppercase tracking-wider hover:bg-[#e2c45e] transition-colors" data-path="voice-call" href="#">
+            Start Call
+          </a>
+</div>
+<!-- Badge 3: WhatsApp Channel -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col items-center text-center">
+<div class="relative w-28 h-28 mb-space-md flex items-center justify-center">
+<svg class="absolute inset-0 w-full h-full text-tertiary-fixed fill-current animate-[spin_55s_linear_infinite]" viewbox="0 0 100 100">
+<path d="M50 0 C53 10 57 10 65 5 C70 14 74 15 82 13 C84 23 88 25 96 26 C95 36 98 39 100 50 C98 61 95 64 96 74 C88 75 84 77 82 87 C74 85 70 86 65 95 C57 90 53 90 50 100 C47 90 43 90 35 95 C30 86 26 85 18 87 C16 77 12 75 4 74 C5 64 2 61 0 50 C2 39 5 36 4 26 C12 25 16 23 18 13 C26 15 30 14 35 5 C43 10 47 10 50 0 Z"></path>
+</svg>
+<div class="relative w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-tertiary shadow-inner">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">WhatsApp Channel</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mb-space-md flex-1">
+            Message or send voice notes &amp; photos to <span class="font-semibold text-on-surface">+15551789833</span>. Instant bot guidance directly on WhatsApp.
+          </p>
+<a class="px-space-lg py-2 rounded bg-[#D9B84C] text-[#3E342D] font-label-md text-label-md uppercase tracking-wider hover:bg-[#e2c45e] transition-colors" href="https://wa.me/15551789833" rel="noopener noreferrer" target="_blank">
+            Open WhatsApp
+          </a>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- 6. 'REPORT A GRIEVANCE ONLINE' INTERACTIVE PAPER CARD -->
+<!-- ========================================================================= -->
+<section class="w-full bg-surface py-space-xl" id="report-interactive">
+<div class="max-w-4xl mx-auto px-margin">
+<!-- Card Container: Textured Paper Look with Offset Pressed Elevation -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden">
+<!-- Header Bar with Live Indicator & Modes -->
+<div class="bg-surface-container-high px-space-lg py-space-md flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Report a Grievance Online</span>
+</div>
+<!-- Live Stage Indicator -->
+<div class="px-space-sm py-1 rounded bg-surface-variant text-on-surface-variant font-mono text-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">memory</span>
+<span id="stage-badge">Live Stage: GREETING • Engine: rule</span>
+</div>
+</div>
+<!-- Mode Tabs -->
+<div class="bg-surface-container-low px-space-lg pt-space-sm flex gap-space-md overflow-x-auto">
+<button class="pb-space-sm font-label-lg text-label-lg uppercase tracking-wider text-primary font-bold border-b-2 border-primary" type="button">
+            AI Chat, Voice &amp; Photo
+          </button>
+<button class="pb-space-sm font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+            Register on Behalf
+          </button>
+<button class="pb-space-sm font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+            New Complaint Form
+          </button>
+</div>
+<!-- Card Body -->
+<div class="p-space-lg flex flex-col gap-space-md">
+<!-- Contact & Language Metadata Row -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<!-- Farmer Mobile Number -->
+<div class="md:col-span-7 flex flex-col gap-1">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center justify-between" for="farmer-mobile">
+<span>Farmer Mobile Number</span>
+<span class="text-xs text-on-surface-variant font-normal">Used for internal SMS updates</span>
+</label>
+<div class="flex items-center rounded-lg bg-surface shadow-inner px-3 py-2">
+<span class="font-bold text-on-surface-variant text-sm mr-2">+91</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface outline-none" id="farmer-mobile" placeholder="98765 43210" type="tel" value="98230 45129"/>
+</div>
+</div>
+<!-- Language Dropdown -->
+<div class="md:col-span-5 flex flex-col gap-1">
+<label class="font-label-lg text-label-lg text-on-surface" for="intake-language">Preferred Language</label>
+<div class="relative rounded-lg bg-surface shadow-inner px-3 py-2 flex items-center">
+<select class="w-full bg-transparent font-body-md text-body-md text-on-surface outline-none appearance-none cursor-pointer" id="intake-language" onchange="changeLanguage(this.value)">
+<option value="mr">मराठी (Marathi)</option>
+<option value="hi">हिन्दी (Hindi)</option>
+<option selected="" value="en">English</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 pointer-events-none text-on-surface-variant text-base">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Chat Transcript Box (Skeuomorphic Cream Paper) -->
+<div class="flex flex-col gap-space-sm bg-surface-container-low rounded-xl p-space-md min-h-[220px] max-h-[340px] overflow-y-auto" id="chat-stream">
+<!-- Assistant Bubble: Cream paper with subtle brown tint -->
+<div class="flex items-start gap-space-sm max-w-[85%] self-start">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 text-sm">
+<span class="material-symbols-outlined text-base">assistant</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm text-on-surface">
+<div class="font-label-tag text-label-tag text-primary uppercase mb-1">Kisan Saathi Desk</div>
+<p class="font-body-md text-body-md leading-snug">
+                  Namaskar! I am your grievance intake assistant. What problem are you facing with your crops, fertilizer, seed shop, or PM-KISAN installment? You can type or tap the microphone to speak.
+                </p>
+</div>
+</div>
+<!-- Farmer Bubble: Mustard tint -->
+<div class="flex items-start gap-space-sm max-w-[85%] self-end flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0 text-sm">
+<span class="material-symbols-outlined text-base">person</span>
+</div>
+<div class="bg-secondary-fixed/30 p-space-sm rounded-xl shadow-sm text-on-surface text-right">
+<div class="font-label-tag text-label-tag text-secondary uppercase mb-1">You • 10:14 AM</div>
+<p class="font-body-md text-body-md leading-snug text-left">
+                  Sir, our soybean seed lot from Krishi Seva Kendra did not germinate even after 8 days of sowing. 4 acres wasted.
+                </p>
+</div>
+</div>
+<!-- Assistant Guidance Bubble -->
+<div class="flex items-start gap-space-sm max-w-[85%] self-start">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 text-sm">
+<span class="material-symbols-outlined text-base">assistant</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm text-on-surface">
+<div class="font-label-tag text-label-tag text-primary uppercase mb-1">Kisan Saathi Desk</div>
+<p class="font-body-md text-body-md leading-snug">
+                  Understood. That falls under Seed Quality Grievance (Maharashtra Ag Dept). Do you have the cash memo / bill receipt or seed packet bag photo? Please attach below so we can attach it to your internal dossier.
+                </p>
+</div>
+</div>
+</div>
+<!-- File Upload Badge Preview -->
+<div class="hidden items-center justify-between p-space-sm rounded-lg bg-surface-container-high" id="file-preview-strip">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-xl">receipt_long</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface" id="file-name">seed_bill_kendra_photo.jpg</span>
+<span class="font-label-md text-label-md text-on-surface-variant">(1.2 MB • Ready)</span>
+</div>
+<button class="text-error hover:opacity-80" onclick="removeAttachment()" type="button">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+<!-- Message Input Textarea -->
+<div class="flex flex-col gap-1">
+<textarea class="w-full p-space-sm rounded-lg bg-surface shadow-inner font-body-md text-body-md text-on-surface outline-none focus:ring-1 focus:ring-primary transition-all resize-none" id="grievance-input" placeholder="Describe your farming issue (e.g. soybean seeds not germinating, PM-KISAN 16th installment not credited, canal water closed)..." rows="3"></textarea>
+</div>
+<!-- Action Toolbar: Accessible Upload, Pulsing Mic, and Mustard Send -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-sm">
+<!-- Upload Button -->
+<input class="hidden" id="doc-upload" onchange="handleFileUpload(event)" type="file"/>
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md shadow-sm" onclick="document.getElementById('doc-upload').click()" type="button">
+<span class="material-symbols-outlined text-base">attach_file</span>
+<span>Photo / PDF</span>
+</button>
+<!-- Location Tag Stamp -->
+<div class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-base text-tertiary">location_on</span>
+<span>Yavatmal, MH</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<!-- Large Accessible Speak Microphone Button with Pulsing State -->
+<button class="relative inline-flex items-center justify-center gap-2 px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg shadow-md hover:bg-primary transition-all group" id="mic-btn" onclick="toggleMicrophone()" type="button">
+<span class="hidden absolute -inset-1 rounded-lg bg-primary opacity-50 animate-ping" id="mic-pulse"></span>
+<span class="material-symbols-outlined text-xl relative" id="mic-icon">mic</span>
+<span class="relative font-bold" id="mic-label">Speak (मराठी/हिन्दी)</span>
+</button>
+<!-- Mustard Primary Send Action Button -->
+<button class="inline-flex items-center gap-2 px-space-lg py-2.5 rounded-lg bg-[#D9B84C] text-[#3E342D] font-label-lg text-label-lg uppercase tracking-wider shadow-md hover:bg-[#e2c45e] active:translate-x-[1px] active:translate-y-[1px] transition-all font-bold" onclick="submitGrievanceMessage()" type="button">
+<span>Send</span>
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+</div>
+<!-- Bottom Notice -->
+<div class="pt-space-xs text-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+              Every reported item receives a timestamped internal receipt. You may switch to a live rural desk volunteer at any point.
+            </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- 7. 'WHY FARMERS CAN TRUST KISAN SAATHI' STATUS LADDER SECTION -->
+<!-- (Dark Photo Section with Clear Demarcation: Internal vs Official) -->
+<!-- ========================================================================= -->
+<section class="w-full bg-[#1E1A17] text-[#F1EFEA] py-space-xl relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-margin">
+<!-- Section Header -->
+<div class="text-center max-w-3xl mx-auto mb-space-xl">
+<span class="font-label-tag text-label-tag text-secondary-fixed uppercase tracking-widest block mb-space-xs">
+          Transparent Redressal Pipeline
+        </span>
+<h2 class="font-headline-lg text-headline-lg text-[#F1EFEA] tracking-tight mb-space-sm">
+          Why Farmers Can Trust Kisan Saathi
+        </h2>
+<p class="font-body-md text-body-md text-surface-variant">
+          We clearly demarcate where internal facilitation ends and verified government submission begins. No false claims of government authority.
+        </p>
+</div>
+<!-- Step-by-Step Progress Ladder Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-space-sm relative">
+<!-- Step 1: Internal -->
+<div class="bg-surface-container-lowest/5 rounded-xl p-space-md flex flex-col justify-between shadow-sm relative group">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-mono text-xs text-secondary-fixed font-bold">01</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-surface-container-lowest/10 text-surface-container-high">
+                Internal
+              </span>
+</div>
+<h3 class="font-headline-sm text-base text-[#F1EFEA] mb-1">Registered</h3>
+<p class="font-body-sm text-xs text-surface-dim leading-snug">
+              Assigned unique Kisan Saathi tracking record (KS-ID).
+            </p>
+</div>
+<div class="mt-space-md flex items-center text-secondary-fixed text-xs font-semibold gap-1">
+<span class="material-symbols-outlined text-sm">inventory_2</span>
+<span>Intake Stage</span>
+</div>
+</div>
+<!-- Step 2: Internal -->
+<div class="bg-surface-container-lowest/5 rounded-xl p-space-md flex flex-col justify-between shadow-sm relative group">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-mono text-xs text-secondary-fixed font-bold">02</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-surface-container-lowest/10 text-surface-container-high">
+                Internal
+              </span>
+</div>
+<h3 class="font-headline-sm text-base text-[#F1EFEA] mb-1">Ready for Official</h3>
+<p class="font-body-sm text-xs text-surface-dim leading-snug">
+              Evidence, memos &amp; Aadhaar geo-tagging assembled.
+            </p>
+</div>
+<div class="mt-space-md flex items-center text-secondary-fixed text-xs font-semibold gap-1">
+<span class="material-symbols-outlined text-sm">fact_check</span>
+<span>Staff Review</span>
+</div>
+</div>
+<!-- Step 3: Verified Official Green -->
+<div class="bg-tertiary-container/30 rounded-xl p-space-md flex flex-col justify-between shadow-sm relative">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-mono text-xs text-tertiary-fixed font-bold">03</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-tertiary text-on-tertiary">
+                Verified Official
+              </span>
+</div>
+<h3 class="font-headline-sm text-base text-tertiary-fixed mb-1">Officially Submitted</h3>
+<p class="font-body-sm text-xs text-surface-dim leading-snug">
+              Lodged onto Aaple Sarkar / PMFBY / CPGRAMS portal.
+            </p>
+</div>
+<div class="mt-space-md flex items-center text-tertiary-fixed text-xs font-semibold gap-1">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span>Govt Portal Ack</span>
+</div>
+</div>
+<!-- Step 4: Verified Official Green -->
+<div class="bg-tertiary-container/30 rounded-xl p-space-md flex flex-col justify-between shadow-sm relative">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-mono text-xs text-tertiary-fixed font-bold">04</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-tertiary text-on-tertiary">
+                Verified Official
+              </span>
+</div>
+<h3 class="font-headline-sm text-base text-tertiary-fixed mb-1">Acknowledged</h3>
+<p class="font-body-sm text-xs text-surface-dim leading-snug">
+              Taluka Ag. Officer or Insurance surveyor assigned.
+            </p>
+</div>
+<div class="mt-space-md flex items-center text-tertiary-fixed text-xs font-semibold gap-1">
+<span class="material-symbols-outlined text-sm">how_to_reg</span>
+<span>Officer Assigned</span>
+</div>
+</div>
+<!-- Step 5: Verified Official Green -->
+<div class="bg-tertiary-container/30 rounded-xl p-space-md flex flex-col justify-between shadow-sm relative">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-mono text-xs text-tertiary-fixed font-bold">05</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-tertiary text-on-tertiary">
+                Verified Official
+              </span>
+</div>
+<h3 class="font-headline-sm text-base text-tertiary-fixed mb-1">Under Review</h3>
+<p class="font-body-sm text-xs text-surface-dim leading-snug">
+              Joint field panchanama or bank DBT correction underway.
+            </p>
+</div>
+<div class="mt-space-md flex items-center text-tertiary-fixed text-xs font-semibold gap-1">
+<span class="material-symbols-outlined text-sm">pending_actions</span>
+<span>Field Survey</span>
+</div>
+</div>
+<!-- Step 6: Verified Official Green -->
+<div class="bg-tertiary-container/30 rounded-xl p-space-md flex flex-col justify-between shadow-sm relative">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-mono text-xs text-tertiary-fixed font-bold">06</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-tertiary text-on-tertiary">
+                Verified Official
+              </span>
+</div>
+<h3 class="font-headline-sm text-base text-tertiary-fixed mb-1">Resolved</h3>
+<p class="font-body-sm text-xs text-surface-dim leading-snug">
+              Official compensation, seed replacement, or DBT credit.
+            </p>
+</div>
+<div class="mt-space-md flex items-center text-tertiary-fixed text-xs font-semibold gap-1">
+<span class="material-symbols-outlined text-sm">task_alt</span>
+<span>Final Redressal</span>
+</div>
+</div>
+</div>
+<!-- Trust Seal Footer Callout -->
+<div class="mt-space-xl p-space-md rounded-xl bg-surface-container-lowest/5 flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-2xl">shield</span>
+<span class="font-body-sm text-body-sm text-surface-variant">
+            All transcriptions are strictly stored under Indian data protection standards and routed through verified administrative desks only.
+          </span>
+</div>
+<a class="shrink-0 px-space-md py-2 rounded bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 text-[#F1EFEA] font-label-md text-label-md uppercase tracking-wider transition-colors" data-path="track-status" href="#">
+          Track Existing Case
+        </a>
+</div>
+</div>
+</section>
+</div>
+<!-- Interactive Client-side Scripting for Rural Grievance Simulation -->
+<script>
+  let isRecording = false;
+
+  function toggleMicrophone() {
+    isRecording = !isRecording;
+    const pulse = document.getElementById('mic-pulse');
+    const label = document.getElementById('mic-label');
+    const badge = document.getElementById('stage-badge');
+
+    if (isRecording) {
+      pulse.classList.remove('hidden');
+      label.innerText = 'Listening... (Speak Now)';
+      badge.innerText = 'Live Stage: VOICE_STREAM • Engine: whisper-vernacular';
+      badge.classList.add('text-primary');
+
+      // Simulate voice completion after 3.5s
+      setTimeout(() => {
+        if (isRecording) {
+          isRecording = false;
+          pulse.classList.add('hidden');
+          label.innerText = 'Speak (मराठी/हिन्दी)';
+          badge.innerText = 'Live Stage: TRANSCRIPTION_DONE • Engine: rule';
+          badge.classList.remove('text-primary');
+
+          const inputField = document.getElementById('grievance-input');
+          const lang = document.getElementById('intake-language').value;
+
+          if (lang === 'mr') {
+            inputField.value = "कृषी सेवा केंद्रातून आणलेले बियाणे उगवले नाही, 4 एकर शेतीचे नुकसान झाले आहे. काय करावे?";
+          } else if (lang === 'hi') {
+            inputField.value = "बीज केंद्र से लाया गया सोयाबीन अंकुरित नहीं हुआ, कृपया जांच करवाएं और मुआवजा दिलवाएं।";
+          } else {
+            inputField.value = "Seeds purchased from Krishi Seva Kendra failed to germinate on 4 acres. Please help file compensation.";
+          }
+        }
+      }, 3500);
+    } else {
+      pulse.classList.add('hidden');
+      label.innerText = 'Speak (मराठी/हिन्दी)';
+      badge.innerText = 'Live Stage: GREETING • Engine: rule';
+      badge.classList.remove('text-primary');
+    }
+  }
+
+  function startVoiceGreeting() {
+    const el = document.getElementById('report-interactive');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        toggleMicrophone();
+      }, 600);
+    }
+  }
+
+  function changeLanguage(val) {
+    const stream = document.getElementById('chat-stream');
+    const badge = document.getElementById('stage-badge');
+    badge.innerText = 'Live Stage: LANG_SET_' + val.toUpperCase() + ' • Engine: rule';
+
+    // Add brief language switch acknowledgment
+    let note = "";
+    if (val === 'mr') {
+      note = "भाषा बदलली: मराठी. तुम्ही आता मराठीत बोलू शकता किंवा लिहू शकता.";
+    } else if (val === 'hi') {
+      note = "भाषा बदली: हिन्दी। आप हिन्दी में बोल या लिख सकते हैं।";
+    } else {
+      note = "Language changed: English. You can describe your issue in English.";
+    }
+
+    const noteDiv = document.createElement('div');
+    noteDiv.className = "flex items-center justify-center";
+    noteDiv.innerHTML = `<span class="px-3 py-1 rounded bg-secondary-container text-on-secondary-container font-label-md text-xs">${note}</span>`;
+    stream.appendChild(noteDiv);
+    stream.scrollTop = stream.scrollHeight;
+  }
+
+  function handleFileUpload(e) {
+    if (e.target.files && e.target.files[0]) {
+      const strip = document.getElementById('file-preview-strip');
+      const name = document.getElementById('file-name');
+      strip.classList.remove('hidden');
+      strip.classList.add('flex');
+      name.innerText = e.target.files[0].name;
+    }
+  }
+
+  function removeAttachment() {
+    const strip = document.getElementById('file-preview-strip');
+    const upload = document.getElementById('doc-upload');
+    strip.classList.add('hidden');
+    strip.classList.remove('flex');
+    upload.value = '';
+  }
+
+  function submitGrievanceMessage() {
+    const input = document.getElementById('grievance-input');
+    const text = input.value.trim();
+    if (!text) return;
+
+    const stream = document.getElementById('chat-stream');
+    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    // Append farmer user bubble
+    const userBubble = document.createElement('div');
+    userBubble.className = "flex items-start gap-space-sm max-w-[85%] self-end flex-row-reverse";
+    userBubble.innerHTML = `
+      <div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0 text-sm">
+        <span class="material-symbols-outlined text-base">person</span>
+      </div>
+      <div class="bg-secondary-fixed/30 p-space-sm rounded-xl shadow-sm text-on-surface text-right">
+        <div class="font-label-tag text-label-tag text-secondary uppercase mb-1">You &bull; ${now}</div>
+        <p class="font-body-md text-body-md leading-snug text-left">${text}</p>
+      </div>
+    `;
+    stream.appendChild(userBubble);
+    input.value = "";
+    stream.scrollTop = stream.scrollHeight;
+
+    // Simulate rule-based assistant reply
+    setTimeout(() => {
+      const randomID = 'KS-' + Math.floor(100000 + Math.random() * 900000);
+      const assistantBubble = document.createElement('div');
+      assistantBubble.className = "flex items-start gap-space-sm max-w-[85%] self-start";
+      assistantBubble.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 text-sm">
+          <span class="material-symbols-outlined text-base">assistant</span>
+        </div>
+        <div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm text-on-surface">
+          <div class="font-label-tag text-label-tag text-primary uppercase mb-1">Kisan Saathi Desk</div>
+          <p class="font-body-md text-body-md leading-snug">
+            Recorded. Internal Case Docket <strong>${randomID}</strong> has been created. A verification call will be placed to your mobile within 3 hours before forwarding to the Block Agricultural Officer (Taluka Karyalaya).
+          </p>
+        </div>
+      `;
+      stream.appendChild(assistantBubble);
+      stream.scrollTop = stream.scrollHeight;
+
+      const badge = document.getElementById('stage-badge');
+      badge.innerText = `Live Stage: DOCKET_CREATED (${randomID})`;
+    }, 1000);
+  }
+</script></main><footer class="w-full bg-inverse-surface text-inverse-on-surface py-space-xl"><div class="max-w-7xl mx-auto px-margin"><div class="grid grid-cols-1 md:grid-cols-12 gap-gutter pb-space-xl"><div class="md:col-span-5 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><div class="p-space-xs rounded-full bg-surface-container-lowest/10"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCB1la4bGAL_CdDqNLDSE-9WHyvkA1IpB0oi3MC2qvFSdOzyOJH-2avHGCrCWsEf513txaThQpHoXmCfrpcPn7QVPKX3VM5PW2Wa8ErAmwyxLs96OREc4rNh1bzmvcPwuWoXdE7yP_7pEqTdze4aAUTlteroxLjXDCOa1yC5H-JSVCBAKnTY7Vpj09AXTzaw2ZYL7wboOfkrgSAf8Hp3yHDW3xCZtd1U8ZdpKdcR1E"/></div><span class="font-headline-sm text-headline-sm text-surface-container-lowest">Kisan Saathi</span></div><p class="font-body-sm text-body-sm text-surface-variant max-w-sm">Dedicated assistance and vernacular voice transcriptions bridging local agrarian distress with accessible administrative pathways.</p><div class="bg-surface-container-lowest/5 rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="font-label-tag text-label-tag uppercase tracking-widest text-secondary-fixed mb-space-xs">Assistance Helpline</div><div class="font-headline-sm text-headline-sm text-surface-container-lowest mb-space-xs">+91 98765 43210</div><div class="font-body-sm text-body-sm text-surface-variant">WhatsApp Support: +15551789833</div><div class="font-label-md text-label-md text-secondary-fixed-dim mt-space-xs">Call or WhatsApp us to report a problem anytime</div></div></div><div class="md:col-span-3 flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-surface-container-lowest mb-space-xs">Agrarian Access</span><nav class="flex flex-col gap-space-xs" data-active-classes="text-secondary-fixed font-bold"><a class="font-body-md text-body-md text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="report-grievance" href="#">Report Grievance</a><a class="font-body-md text-body-md text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="track-status" href="#">Track Status</a><a class="font-body-md text-body-md text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="voice-call" href="#">Voice IVR Guide</a><a class="font-body-md text-body-md text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="staff-admin" href="#">Staff Portal</a></nav></div><div class="md:col-span-4 flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-surface-container-lowest mb-space-xs">Vernacular Selection</span><div class="flex flex-wrap gap-space-xs mb-space-md"><button class="px-space-md py-space-xs bg-surface-container-lowest/10 text-surface-container-lowest rounded-lg font-label-md text-label-md hover:bg-surface-container-lowest/20 transition-colors" type="button">English</button><button class="px-space-md py-space-xs bg-surface-container-lowest/10 text-surface-container-lowest rounded-lg font-label-md text-label-md hover:bg-surface-container-lowest/20 transition-colors" type="button">हिन्दी (Hindi)</button><button class="px-space-md py-space-xs bg-surface-container-lowest/10 text-surface-container-lowest rounded-lg font-label-md text-label-md hover:bg-surface-container-lowest/20 transition-colors" type="button">मराठी (Marathi)</button></div><span class="font-headline-sm text-headline-sm text-surface-container-lowest mb-space-xs">Legal &amp; Help</span><nav class="flex flex-col gap-space-xs" data-active-classes="text-secondary-fixed font-bold"><a class="font-body-sm text-body-sm text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="font-body-sm text-body-sm text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><a class="font-body-sm text-body-sm text-surface-variant hover:text-surface-container-lowest transition-colors" data-path="support" href="#">Citizen Support Desk</a></nav></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md bg-surface-container-lowest/5 rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><p class="font-body-sm text-body-sm text-surface-variant text-center md:text-left">Official Notice: Kisan Saathi is an assistance and grievance transcription tool, not a government body.</p><p class="font-label-md text-label-md text-surface-dim text-center md:text-right">© 2024 Kisan Saathi. All rights reserved.</p></div></div></footer></body></html>

@@ -1,0 +1,49 @@
+# Kisan Saathi STT Domain Glossary (English, Marathi, Hindi)
+# Used for Whisper prompt conditioning and fuzzy post-correction.
+soybean
+tur
+cotton
+Bt cotton
+kharif
+rabi
+PM-KISAN
+PMFBY
+e-KYC
+CPGRAMS
+Aaple Sarkar
+DAP
+urea
+installment
+panchanama
+talathi
+krishi
+canal
+irrigation
+germination
+सोयाबीन
+तूर
+कापूस
+खरीप
+रब्बी
+पीएम-किसान
+पीक विमा
+युरिया
+डीएपी
+हप्ता
+पंचनामा
+सातबारा
+तलाठी
+बियाणे
+कालवा
+सिंचन
+तुर
+कपास
+खरीफ
+रबी
+फसल बीमा
+किस्त
+यूरिया
+बीज
+सिंचाई
+नहर
+खताचे पाकीट

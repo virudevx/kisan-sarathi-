@@ -1,0 +1,170 @@
+# Official routing channels, helplines, required documents, and next steps for Kisan Saathi categories
+# Note: Verified URLs from official government portals as required by Master Context.
+
+PM_KISAN:
+  category_id: PM_KISAN
+  primary_channel:
+    name: PM-KISAN Portal & Beneficiary Desk
+    url: https://pmkisan.gov.in
+    helpline: "155261 / 011-24300606"
+    verify: false
+  secondary_channels:
+    - name: CPGRAMS (Centralized Public Grievance Redress and Monitoring System)
+      url: https://pgportal.gov.in
+      helpline: "1800-11-4000"
+      verify: false
+  documents_needed:
+    - Aadhaar Card / Last 4 digits
+    - Bank Passbook with IFSC and Account Number
+    - PM-KISAN Registration / Application Number
+    - 7/12 Land Record (Khatauni / Jamabandi)
+  next_steps:
+    mr: >-
+      प्रथम pmkisan.gov.in वर जाऊन 'Know Your Status' तपासा.
+      ई-केवायसी (e-KYC), लँड सीडिंग किंवा बँक खाते आधार लिंक अपूर्ण असल्यास ते पूर्ण करा.
+      समस्या कायम राहिल्यास कृषी सहाय्यक किंवा CPGRAMS पोर्टलवर तक्रार नोंदवा.
+    hi: >-
+      पहले pmkisan.gov.in पर जाकर 'Know Your Status' में लाभार्थी स्थिति देखें।
+      यदि ई-केवाईसी, लैंड सीडिंग या आधार-बैंक सीडिंग लंबित है तो उसे पूर्ण कराएं।
+      समस्या हल न होने पर स्थानीय कृषि अधिकारी या CPGRAMS पोर्टल पर शिकायत दर्ज करें।
+    en: >-
+      Check your beneficiary status at pmkisan.gov.in under 'Know Your Status'.
+      Ensure e-KYC, land seeding, and Aadhaar bank linking are active.
+      If unresolved, submit a grievance on CPGRAMS (pgportal.gov.in) or visit your local agriculture office.
+  last_verified: "2026-11-28"
+
+CROP_INSURANCE:
+  category_id: CROP_INSURANCE
+  primary_channel:
+    name: Pradhan Mantri Fasal Bima Yojana (PMFBY) & Krishi Rakshak Portal
+    url: https://pmfby.gov.in
+    helpline: "14447"
+    verify: false
+  secondary_channels:
+    - name: CPGRAMS
+      url: https://pgportal.gov.in
+      helpline: "1800-11-4000"
+      verify: false
+    - name: Maharashtra Aaple Sarkar Grievance Portal
+      url: https://aaplesarkar.mahaonline.gov.in
+      helpline: "1800-120-8040"
+      verify: false
+  documents_needed:
+    - Crop Insurance Policy Certificate / Application Number
+    - Bank Passbook with premium deduction entry
+    - Sowing Certificate / 7/12 Land Record
+    - Photos/Videos of crop loss with date/location
+    - Crop Insurance App loss intimation receipt (if within 72 hours)
+  next_steps:
+    mr: >-
+      नुकसान झाल्यापासून ७२ तासांच्या आत Crop Insurance App किंवा टोल-फ्री १४४४७ वर पूर्वसूचना द्या.
+      पिकाच्या नुकसानीचे स्पष्ट फोटो काढून ठेवा.
+      स्थानिक पंचनाम्यासाठी कृषी अधिकारी व विमा प्रतिनिधीशी संपर्क साधा.
+    hi: >-
+      फसल नुकसान के 72 घंटे के भीतर क्रॉप इंश्योरेंस ऐप या 14447 पर अनिवार्य सूचना दें।
+      नुकसानग्रस्त खेत के स्पष्ट फोटो एवं वीडियो सुरक्षित रखें।
+      संयुक्त सर्वे/पंचनामा के लिए अपने बीमा कंपनी प्रतिनिधि व कृषि अधिकारी से संपर्क करें।
+    en: >-
+      Intimate loss within 72 hours via the Crop Insurance App or toll-free helpline 14447.
+      Keep georeferenced photos of the affected field ready.
+      Coordinate with the insurance company surveyor and taluka agriculture officer for joint assessment.
+  last_verified: "2026-11-28"
+
+SEED_FERTILIZER:
+  category_id: SEED_FERTILIZER
+  primary_channel:
+    name: Maharashtra Agriculture Department (Krishi Vibhag) & District Agriculture Officer
+    url: https://krishi.maharashtra.gov.in
+    helpline: "1800-233-4000"
+    verify: false
+  secondary_channels:
+    - name: National Consumer Helpline (NCH)
+      url: https://consumerhelpline.gov.in
+      helpline: "1915"
+      verify: false
+  documents_needed:
+    - Original purchase receipt / cash memo with shop seal
+    - Seed/fertilizer packet or bag with batch/lot number and expiry
+    - Sample packet tag or remaining seed sample
+    - Field photograph showing germination failure
+  next_steps:
+    mr: >-
+      खरेदीचे पक्के बिल, बियाणे/खताचे रिकामे पाकीट व उर्वरित नमुना सुरक्षित ठेवा.
+      तालुका किंवा जिल्हा कृषी अधिकाऱ्यांकडे (DAO) बियाणे नियंत्रण कायद्यांतर्गत लेखी तक्रार करा.
+      दुकानदाराने फसवणूक केल्यास राष्ट्रीय ग्राहक हेल्पलाइन (१९१५) वर नोंदणी करा.
+    hi: >-
+      खरीद की पक्की रसीद, खाली पैकेट और बैच नंबर का टैग संभाल कर रखें।
+      ब्लॉक या जिला कृषि अधिकारी (DAO) के समक्ष बीज नियंत्रण आदेश के तहत लिखित शिकायत दर्ज करें।
+      आवश्यकता होने पर राष्ट्रीय उपभोक्ता हेल्पलाइन (1915) पर उपभोक्ता शिकायत दर्ज कराएं।
+    en: >-
+      Preserve the original purchase invoice, package label with batch number, and seed tags.
+      File a formal complaint with the District Agriculture Officer (DAO) for inspection and lab testing.
+      If seller refuses compensation, lodge a dispute with National Consumer Helpline (1915).
+  last_verified: "2026-11-28"
+
+IRRIGATION_WATER:
+  category_id: IRRIGATION_WATER
+  primary_channel:
+    name: Water Resources Department (Maharashtra Aaple Sarkar)
+    url: https://aaplesarkar.mahaonline.gov.in
+    helpline: "1800-120-8040"
+    verify: false
+  secondary_channels:
+    - name: CPGRAMS
+      url: https://pgportal.gov.in
+      helpline: "1800-11-4000"
+      verify: false
+  documents_needed:
+    - 7/12 Land Record showing land location in command area
+    - Canal water pass / irrigation tax payment receipt
+    - Photos showing canal breach, blockage, or dry tail-end outlet
+  next_steps:
+    mr: >-
+      कालव्याच्या समस्येचे फोटो घ्या आणि आपापल्या पाटबंधारे उपविभागीय अभियंत्याकडे (SDO) अर्ज द्या.
+      'आपले सरकार' पोर्टलवर (aaplesarkar.mahaonline.gov.in) जलसंपदा विभागाकडे तक्रार दाखल करा.
+      पाणी वापर संस्थेच्या (WUA) प्रतिनिधींना समस्येची अधिकृत नोंद घेण्यास सांगा.
+    hi: >-
+      नहर या जलमार्ग की रुकावट/टूटे हिस्से की तस्वीर लें और सिंचाई सहायक अभियंता को आवेदन दें।
+      राज्य के 'आपले सरकार' अथवा जन शिकायत पोर्टल पर जल संसाधन विभाग को शिकायत प्रेषित करें।
+      टेल एंड पर पानी न पहुंचने की स्थिति में सामूहिक पंचनामा संलग्न करें।
+    en: >-
+      Document the dry outlet or canal breach with photos and notify the Sub-Divisional Engineer (Irrigation).
+      Lodge a complaint under Water Resources Department on Aaple Sarkar (aaplesarkar.mahaonline.gov.in).
+      Escalate to CPGRAMS if supply is cut during critical crop watering periods.
+  last_verified: "2026-11-28"
+
+CROP_DAMAGE_DISEASE:
+  category_id: CROP_DAMAGE_DISEASE
+  primary_channel:
+    name: Taluka / District Agriculture Office & PMFBY Intimation Desk
+    url: https://krishi.maharashtra.gov.in
+    helpline: "1800-233-4000"
+    verify: false
+  secondary_channels:
+    - name: Aaple Sarkar Maharashtra
+      url: https://aaplesarkar.mahaonline.gov.in
+      helpline: "1800-120-8040"
+      verify: false
+    - name: CPGRAMS
+      url: https://pgportal.gov.in
+      helpline: "1800-11-4000"
+      verify: false
+  documents_needed:
+    - 7/12 Land Record & 8-A Extract
+    - Georeferenced field photos showing affected crop and pest/weather damage
+    - Panchanama copy signed by Talathi / Agriculture Assistant (Krishi Sahayak)
+    - PMFBY Insurance receipt (if crop is insured)
+  next_steps:
+    mr: >-
+      ग्राम महसूल अधिकारी (तलाठी) आणि कृषी सहाय्यक यांना तात्काळ पंचनामा करण्यासाठी बोलवा.
+      पीक विमा उतरवला असल्यास ७२ तासांच्या आत विमा कंपनीला नुकसानाची पूर्वसूचना द्या.
+      नुकसानीचे फोटो सुरक्षित ठेवा व पंचनाम्याची प्रत घेऊन ठेवा.
+    hi: >-
+      पटवारी/तलाठी और कृषि सहायक को तुरंत खेत का निरीक्षण और पंचनामा करने के लिए सूचित करें।
+      यदि फसल बीमित है, तो 72 घंटे में बीमा कंपनी को अनिवार्य सूचना प्रेषित करें।
+      पंचनामा रिपोर्ट की एक प्रति प्राप्त कर सुरक्षित रखें।
+    en: >-
+      Request an immediate spot survey (Panchanama) by the Talathi, Gram Sevak, and Agriculture Assistant.
+      If the crop is covered under PMFBY, lodge a loss intimation within 72 hours.
+      Retain date-stamped photographs of the affected field as primary evidence.
+  last_verified: "2026-11-28"

@@ -1,0 +1,175 @@
+/*
+ * Kisan Saathi — Heritage Farmstead Design Tokens
+ * Single canonical source of truth shared across React (Tailwind theme) and static call.html.
+ * Space-separated RGB channels allow Tailwind /<alpha> opacity utilities to compile accurately.
+ * Contrast adjustments noted for WCAG AA outdoor legibility:
+ *  - on-secondary-container: #3e342d (8.89:1 on #fdda6a, vs Stitch #755e00 at 4.59:1)
+ *  - on-primary-container: #ffffff (5.75:1 on #a8483a, vs Stitch #ffddd8 at 4.54:1)
+ *  - outline (#89726e) restricted to borders/dividers; secondary text uses #56423f (8.90:1).
+ */
+
+:root {
+  /* RGB Channel Triples */
+  --ks-surface-rgb: 255 248 245;
+  --ks-surface-bright-rgb: 255 248 245;
+  --ks-surface-dim-rgb: 232 215 205;
+  --ks-surface-lowest-rgb: 255 255 255;
+  --ks-surface-low-rgb: 255 241 233;
+  --ks-surface-container-rgb: 252 235 224;
+  --ks-surface-high-rgb: 246 229 219;
+  --ks-surface-highest-rgb: 240 223 213;
+  --ks-surface-variant-rgb: 240 223 213;
+  --ks-wood-white-rgb: 241 239 234;
+  --ks-canvas-cream-rgb: 246 242 234;
+
+  --ks-on-surface-rgb: 34 26 20;
+  --ks-on-surface-variant-rgb: 86 66 63;
+  --ks-inverse-surface-rgb: 56 46 40;
+  --ks-inverse-on-surface-rgb: 255 237 227;
+  --ks-charcoal-rgb: 30 26 23;
+
+  --ks-outline-rgb: 137 114 110;
+  --ks-outline-variant-rgb: 220 192 188;
+  --ks-paper-border-rgb: 221 214 201;
+  --ks-input-border-rgb: 200 192 178;
+
+  --ks-primary-rgb: 137 49 37;
+  --ks-on-primary-rgb: 255 255 255;
+  --ks-primary-container-rgb: 168 72 58;
+  --ks-on-primary-container-rgb: 255 255 255;
+  --ks-surface-tint-rgb: 158 65 51;
+  --ks-primary-fixed-rgb: 255 218 212;
+  --ks-primary-fixed-dim-rgb: 255 180 168;
+  --ks-on-primary-fixed-rgb: 65 1 0;
+  --ks-on-primary-fixed-variant-rgb: 127 42 30;
+  --ks-inverse-primary-rgb: 255 180 168;
+
+  --ks-secondary-rgb: 115 92 0;
+  --ks-on-secondary-rgb: 255 255 255;
+  --ks-secondary-container-rgb: 253 218 106;
+  --ks-on-secondary-container-rgb: 62 52 45;
+  --ks-secondary-fixed-rgb: 255 224 131;
+  --ks-secondary-fixed-dim-rgb: 229 196 86;
+  --ks-on-secondary-fixed-rgb: 35 27 0;
+  --ks-on-secondary-fixed-variant-rgb: 86 69 0;
+  --ks-mustard-rgb: 217 184 76;
+  --ks-mustard-hover-rgb: 226 196 94;
+  --ks-mustard-border-rgb: 184 150 47;
+  --ks-mustard-ink-rgb: 62 52 45;
+
+  --ks-tertiary-rgb: 41 87 53;
+  --ks-on-tertiary-rgb: 255 255 255;
+  --ks-tertiary-container-rgb: 66 112 75;
+  --ks-on-tertiary-container-rgb: 255 255 255;
+  --ks-tertiary-fixed-rgb: 187 239 193;
+  --ks-tertiary-fixed-dim-rgb: 160 211 167;
+  --ks-on-tertiary-fixed-rgb: 0 33 11;
+  --ks-on-tertiary-fixed-variant-rgb: 34 80 46;
+
+  --ks-error-rgb: 186 26 26;
+  --ks-on-error-rgb: 255 255 255;
+  --ks-error-container-rgb: 255 218 214;
+  --ks-on-error-container-rgb: 147 0 10;
+
+  /* Resolved Color Variables (for call.html & plain CSS rules) */
+  --ks-surface: rgb(var(--ks-surface-rgb));
+  --ks-surface-bright: rgb(var(--ks-surface-bright-rgb));
+  --ks-surface-dim: rgb(var(--ks-surface-dim-rgb));
+  --ks-surface-lowest: rgb(var(--ks-surface-lowest-rgb));
+  --ks-surface-low: rgb(var(--ks-surface-low-rgb));
+  --ks-surface-container: rgb(var(--ks-surface-container-rgb));
+  --ks-surface-high: rgb(var(--ks-surface-high-rgb));
+  --ks-surface-highest: rgb(var(--ks-surface-highest-rgb));
+  --ks-surface-variant: rgb(var(--ks-surface-variant-rgb));
+  --ks-wood-white: rgb(var(--ks-wood-white-rgb));
+  --ks-canvas-cream: rgb(var(--ks-canvas-cream-rgb));
+
+  --ks-on-surface: rgb(var(--ks-on-surface-rgb));
+  --ks-on-surface-variant: rgb(var(--ks-on-surface-variant-rgb));
+  --ks-inverse-surface: rgb(var(--ks-inverse-surface-rgb));
+  --ks-inverse-on-surface: rgb(var(--ks-inverse-on-surface-rgb));
+  --ks-charcoal: rgb(var(--ks-charcoal-rgb));
+
+  --ks-outline: rgb(var(--ks-outline-rgb));
+  --ks-outline-variant: rgb(var(--ks-outline-variant-rgb));
+  --ks-paper-border: rgb(var(--ks-paper-border-rgb));
+  --ks-input-border: rgb(var(--ks-input-border-rgb));
+
+  --ks-primary: rgb(var(--ks-primary-rgb));
+  --ks-on-primary: rgb(var(--ks-on-primary-rgb));
+  --ks-primary-container: rgb(var(--ks-primary-container-rgb));
+  --ks-on-primary-container: rgb(var(--ks-on-primary-container-rgb));
+  --ks-surface-tint: rgb(var(--ks-surface-tint-rgb));
+  --ks-primary-fixed: rgb(var(--ks-primary-fixed-rgb));
+  --ks-primary-fixed-dim: rgb(var(--ks-primary-fixed-dim-rgb));
+  --ks-on-primary-fixed: rgb(var(--ks-on-primary-fixed-rgb));
+  --ks-on-primary-fixed-variant: rgb(var(--ks-on-primary-fixed-variant-rgb));
+  --ks-inverse-primary: rgb(var(--ks-inverse-primary-rgb));
+
+  --ks-secondary: rgb(var(--ks-secondary-rgb));
+  --ks-on-secondary: rgb(var(--ks-on-secondary-rgb));
+  --ks-secondary-container: rgb(var(--ks-secondary-container-rgb));
+  --ks-on-secondary-container: rgb(var(--ks-on-secondary-container-rgb));
+  --ks-secondary-fixed: rgb(var(--ks-secondary-fixed-rgb));
+  --ks-secondary-fixed-dim: rgb(var(--ks-secondary-fixed-dim-rgb));
+  --ks-on-secondary-fixed: rgb(var(--ks-on-secondary-fixed-rgb));
+  --ks-on-secondary-fixed-variant: rgb(var(--ks-on-secondary-fixed-variant-rgb));
+  --ks-mustard: rgb(var(--ks-mustard-rgb));
+  --ks-mustard-hover: rgb(var(--ks-mustard-hover-rgb));
+  --ks-mustard-border: rgb(var(--ks-mustard-border-rgb));
+  --ks-mustard-ink: rgb(var(--ks-mustard-ink-rgb));
+
+  --ks-tertiary: rgb(var(--ks-tertiary-rgb));
+  --ks-on-tertiary: rgb(var(--ks-on-tertiary-rgb));
+  --ks-tertiary-container: rgb(var(--ks-tertiary-container-rgb));
+  --ks-on-tertiary-container: rgb(var(--ks-on-tertiary-container-rgb));
+  --ks-tertiary-fixed: rgb(var(--ks-tertiary-fixed-rgb));
+  --ks-tertiary-fixed-dim: rgb(var(--ks-tertiary-fixed-dim-rgb));
+  --ks-on-tertiary-fixed: rgb(var(--ks-on-tertiary-fixed-rgb));
+  --ks-on-tertiary-fixed-variant: rgb(var(--ks-on-tertiary-fixed-variant-rgb));
+
+  --ks-error: rgb(var(--ks-error-rgb));
+  --ks-on-error: rgb(var(--ks-on-error-rgb));
+  --ks-error-container: rgb(var(--ks-error-container-rgb));
+  --ks-on-error-container: rgb(var(--ks-on-error-container-rgb));
+
+  /* Typography (Latin + Devanagari companions) */
+  --ks-font-display: 'Domine', 'Noto Serif Devanagari', Georgia, serif;
+  --ks-font-body: 'Source Sans 3', 'Noto Sans Devanagari', 'Mukta', system-ui, -apple-system, sans-serif;
+  --ks-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing Scale */
+  --ks-space-xs: 0.25rem;
+  --ks-space-sm: 0.5rem;
+  --ks-space-md: 1rem;
+  --ks-space-lg: 1.5rem;
+  --ks-space-xl: 2.5rem;
+  --ks-gutter: 1.5rem;
+  --ks-margin: 1rem;
+
+  /* Radii */
+  --ks-radius-sm: 0.25rem;
+  --ks-radius-md: 0.375rem;
+  --ks-radius-lg: 0.5rem;
+  --ks-radius-xl: 0.75rem;
+  --ks-radius-2xl: 1rem;
+  --ks-radius-pill: 9999px;
+
+  /* Tactile Pressed Shadows & Header Elevation */
+  --ks-shadow-nav: 0 1px 8px rgba(34, 26, 20, 0.06);
+  --ks-shadow-card: 0 2px 6px rgba(62, 52, 45, 0.06);
+  --ks-shadow-tactile: 2px 2px 0 rgba(62, 52, 45, 0.16);
+  --ks-shadow-elevated: 0 14px 32px rgba(34, 26, 20, 0.10);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --ks-margin: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --ks-margin: 2rem;
+  }
+}

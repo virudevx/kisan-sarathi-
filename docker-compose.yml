@@ -1,0 +1,86 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: kisan-saathi-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-kisan_saathi}
+      POSTGRES_USER: ${POSTGRES_USER:-kisan_saathi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kisan_saathi_dev_pw}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kisan_saathi} -d ${POSTGRES_DB:-kisan_saathi}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: kisan-saathi-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-minio_dev_access}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-minio_dev_secret_pw}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kisan-saathi-api
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://kisan_saathi:kisan_saathi_dev_pw@db:5432/kisan_saathi}
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-http://minio:9000}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-minio_dev_access}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-minio_dev_secret_pw}
+      S3_BUCKET_NAME: ${S3_BUCKET_NAME:-kisan-saathi-evidence}
+      STT_PROVIDER: ${STT_PROVIDER:-mock}
+      TTS_PROVIDER: ${TTS_PROVIDER:-mock}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      VISION_PROVIDER: ${VISION_PROVIDER:-mock}
+      MESSAGING_PROVIDER: ${MESSAGING_PROVIDER:-mock}
+      TELEPHONY_PROVIDER: ${TELEPHONY_PROVIDER:-mock}
+      CONFIG_DIR: /app/config
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./config:/app/config
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  admin-ui:
+    build:
+      context: ./admin-ui
+      dockerfile: Dockerfile
+    container_name: kisan-saathi-admin-ui
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
+  minio_data:

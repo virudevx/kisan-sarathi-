@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Node / Admin UI
+admin-ui/node_modules/
+admin-ui/dist/
+
+# Local data / artifacts / OS
+*.db
+*.sqlite3
+.DS_Store
+Thumbs.db
+data/stt_samples/*
+!data/stt_samples/.gitkeep

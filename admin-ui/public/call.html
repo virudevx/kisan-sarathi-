@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Call Kisan Saathi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Domine:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/tokens.css" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--ks-surface);
+        color: var(--ks-on-surface);
+        font-family: var(--ks-font-body);
+        line-height: 1.5;
+        overflow-x: clip;
+      }
+      a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+        outline: 2.5px solid var(--ks-primary);
+        outline-offset: 2px;
+      }
+      h1, h2, h3 { font-family: var(--ks-font-display); margin: 0; }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+      @media (min-width: 640px) { .wrap { padding: 0 24px; } }
+      @media (min-width: 1024px) { .wrap { padding: 0 32px; } }
+
+      /* Sticky Header */
+      .site-header {
+        position: sticky; top: 0; z-index: 40;
+        background: rgb(var(--ks-surface-rgb) / 0.97);
+        border-bottom: 1px solid rgb(var(--ks-outline-variant-rgb) / 0.6);
+        box-shadow: var(--ks-shadow-nav);
+      }
+      .header-inner {
+        min-height: 68px;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        gap: 10px; padding: 10px 0;
+      }
+      .header-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .nav-link {
+        min-height: 44px; padding: 8px 12px; border-radius: var(--ks-radius-lg);
+        display: inline-flex; align-items: center; gap: 6px;
+        text-decoration: none; font-size: 12px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.05em;
+        color: var(--ks-on-surface-variant);
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+      .nav-link:hover { background: var(--ks-surface-low); color: var(--ks-on-surface); }
+      .nav-link.active-pill {
+        background: var(--ks-surface-high); color: var(--ks-on-surface);
+      }
+      .brand-link {
+        display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      }
+      .brand-seal {
+        width: 36px; height: 36px; border-radius: 999px;
+        border: 1px solid var(--ks-paper-border); background: var(--ks-surface-container);
+        object-fit: cover;
+      }
+      .brand-title { font-family: var(--ks-font-display); font-weight: 700; font-size: 18px; color: var(--ks-primary); line-height: 1.1; }
+      .brand-sub { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ks-on-surface-variant); }
+
+      .lang-switch {
+        display: inline-flex; align-items: center; gap: 2px;
+        background: var(--ks-surface-low); border: 1px solid var(--ks-outline-variant);
+        border-radius: var(--ks-radius-lg); padding: 2px;
+      }
+      .lang-switch button {
+        min-height: 38px; border: none; background: transparent; cursor: pointer;
+        padding: 6px 10px; border-radius: var(--ks-radius-md);
+        font-size: 12px; font-weight: 700; color: var(--ks-on-surface-variant);
+        white-space: nowrap;
+      }
+      .lang-switch button.active {
+        background: var(--ks-surface-lowest); color: var(--ks-primary);
+        border: 1px solid var(--ks-paper-border); box-shadow: var(--ks-shadow-card);
+      }
+
+      /* Utility Context Strip */
+      .context-bar {
+        background: var(--ks-surface-high);
+        border-bottom: 1px solid rgb(var(--ks-outline-variant-rgb) / 0.5);
+        padding: 10px 0;
+      }
+      .context-inner {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      }
+      .context-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--ks-surface-container); border: 1px solid var(--ks-paper-border);
+        padding: 5px 12px; border-radius: var(--ks-radius-pill);
+        font-size: 12px; font-weight: 700; color: var(--ks-tertiary);
+      }
+      .pulse-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--ks-tertiary); }
+
+      /* Main 2-Column Grid */
+      .main-section { padding: 28px 0 48px; }
+      .terminal-grid {
+        display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start;
+      }
+      @media (min-width: 1024px) {
+        .terminal-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+      }
+      .col-stack { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+
+      .paper-panel {
+        background: var(--ks-surface-lowest);
+        border: 1px solid var(--ks-outline-variant);
+        border-radius: var(--ks-radius-2xl);
+        box-shadow: var(--ks-shadow-elevated);
+        padding: 20px;
+      }
+      @media (min-width: 640px) { .paper-panel { padding: 28px; } }
+      .paper-card {
+        background: var(--ks-surface-lowest);
+        border: 1px solid var(--ks-paper-border);
+        border-radius: var(--ks-radius-2xl);
+        box-shadow: var(--ks-shadow-card);
+        padding: 20px;
+      }
+
+      /* Archival Strip */
+      .archival-strip {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+        background: var(--ks-surface-low); border: 1px solid var(--ks-paper-border);
+        border-radius: var(--ks-radius-xl); padding: 12px 16px; margin-bottom: 20px;
+      }
+      .archival-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ks-primary); }
+      .archival-sub { font-size: 12px; color: var(--ks-on-surface-variant); }
+      .enc-tag {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--ks-surface-container); border: 1px solid var(--ks-paper-border);
+        padding: 4px 10px; border-radius: var(--ks-radius-sm);
+        font-size: 12px; font-weight: 600; color: var(--ks-on-surface);
+      }
+
+      h1#heading { font-size: 26px; color: var(--ks-primary); line-height: 1.2; margin-bottom: 8px; }
+      @media (min-width: 640px) { h1#heading { font-size: 32px; } }
+      p.sub { color: var(--ks-on-surface-variant); font-size: 15px; margin: 0 0 20px; line-height: 1.5; }
+
+      /* Inputs Panel */
+      .inputs-panel {
+        display: grid; grid-template-columns: 1fr; gap: 16px;
+        background: var(--ks-surface-low); border: 1px solid var(--ks-paper-border);
+        border-radius: var(--ks-radius-xl); padding: 16px;
+      }
+      @media (min-width: 640px) { .inputs-panel { grid-template-columns: 1fr 1fr; } }
+      .field-label {
+        display: block; font-size: 13px; font-weight: 700; color: var(--ks-on-surface); margin-bottom: 6px;
+      }
+      .ks-input {
+        width: 100%; min-height: 46px; padding: 10px 14px;
+        background: var(--ks-surface-lowest); color: var(--ks-on-surface);
+        border: 1.5px solid var(--ks-input-border); border-radius: var(--ks-radius-lg);
+        font-family: var(--ks-font-body); font-size: 15px; font-weight: 600;
+      }
+      .ks-input:focus { border-color: var(--ks-primary); outline: none; }
+      .field-hint { font-size: 12px; color: var(--ks-on-surface-variant); margin-top: 5px; }
+
+      /* Visualizer Dial */
+      .dial-stage {
+        margin: 26px 0 20px; display: flex; flex-direction: column; align-items: center; text-align: center;
+      }
+      .dial-outer {
+        position: relative; width: 204px; height: 204px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .ring-pulse {
+        position: absolute; inset: 0; border-radius: 999px;
+        background: rgb(var(--ks-secondary-container-rgb) / 0.32);
+        opacity: 0; pointer-events: none;
+      }
+      .ring-mid {
+        position: absolute; inset: 14px; border-radius: 999px;
+        background: rgb(var(--ks-primary-container-rgb) / 0.16);
+      }
+      .dial-outer.is-live .ring-pulse {
+        opacity: 1;
+        animation: ksPing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+      @keyframes ksPing {
+        0% { transform: scale(0.92); opacity: 0.7; }
+        80%, 100% { transform: scale(1.16); opacity: 0; }
+      }
+      .dial-frame {
+        position: relative; z-index: 2; width: 158px; height: 158px; border-radius: 999px;
+        background: var(--ks-surface-container); border: 1px solid var(--ks-paper-border);
+        box-shadow: var(--ks-shadow-elevated);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .mic-core-btn {
+        width: 118px; height: 118px; border-radius: 999px; border: 2px solid var(--ks-primary);
+        background: var(--ks-primary-container); color: var(--ks-on-primary-container);
+        cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 6px; box-shadow: var(--ks-shadow-card);
+        transition: transform 150ms ease, background-color 150ms ease;
+      }
+      .mic-core-btn:hover { background: var(--ks-primary); transform: scale(1.03); }
+      .dial-outer.is-live .mic-core-btn { background: var(--ks-error); border-color: var(--ks-on-error-container); }
+      .mic-core-label {
+        font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--ks-secondary-fixed);
+      }
+
+      /* Frequency Feed Pill */
+      .freq-pill {
+        margin-top: 16px; display: inline-flex; align-items: center; gap: 5px;
+        background: var(--ks-surface-container); border: 1px solid var(--ks-paper-border);
+        padding: 7px 14px; border-radius: var(--ks-radius-pill);
+      }
+      .freq-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--ks-on-surface-variant); margin-right: 4px; }
+      .bar-freq { width: 5px; border-radius: 999px; transition: height 150ms ease; }
+      .timer-val { font-size: 13px; font-weight: 700; margin-left: 6px; font-variant-numeric: tabular-nums; color: var(--ks-on-surface); }
+
+      .status-note {
+        margin-top: 10px; font-family: var(--ks-font-display); font-size: 15px;
+        color: var(--ks-on-surface-variant); min-height: 1.4em;
+      }
+
+      /* Action Toolbar */
+      .action-bar {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
+        background: var(--ks-surface-low); border: 1px solid var(--ks-paper-border);
+        border-radius: var(--ks-radius-xl); padding: 14px;
+      }
+      .btn-primary-cta {
+        min-height: 48px; padding: 10px 24px; border-radius: var(--ks-radius-lg);
+        background: var(--ks-mustard); border: 1.5px solid var(--ks-mustard-border);
+        color: var(--ks-mustard-ink); font-size: 14px; font-weight: 700; text-transform: uppercase;
+        letter-spacing: 0.05em; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+        box-shadow: var(--ks-shadow-tactile);
+      }
+      .btn-primary-cta:hover { background: var(--ks-mustard-hover); }
+      .btn-primary-cta.recording {
+        background: var(--ks-error); border-color: var(--ks-on-error-container); color: var(--ks-on-error);
+      }
+      .btn-secondary-cta {
+        min-height: 48px; padding: 10px 20px; border-radius: var(--ks-radius-lg);
+        background: var(--ks-primary-container); border: 1.5px solid var(--ks-primary);
+        color: var(--ks-on-primary-container); font-size: 13px; font-weight: 700; text-transform: uppercase;
+        letter-spacing: 0.05em; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+        box-shadow: var(--ks-shadow-tactile);
+      }
+      .btn-secondary-cta:hover { background: var(--ks-primary); }
+
+      /* Error / Registration / Log */
+      .err-box {
+        margin-top: 14px; padding: 12px 14px; border-radius: var(--ks-radius-lg);
+        background: var(--ks-error-container); border: 1px solid rgb(var(--ks-error-rgb) / 0.4);
+        color: var(--ks-on-error-container); font-size: 13px; font-weight: 600; display: none;
+      }
+      .reg-box {
+        margin-top: 14px; padding: 14px 16px; border-radius: var(--ks-radius-xl);
+        background: rgb(var(--ks-tertiary-fixed-rgb) / 0.4);
+        border: 1px solid rgb(var(--ks-tertiary-rgb) / 0.45);
+        color: var(--ks-on-tertiary-fixed); font-size: 14px; display: none;
+      }
+      .reg-box a { color: var(--ks-tertiary); font-weight: 700; }
+      .log-stream {
+        margin-top: 16px; background: var(--ks-surface-low); border: 1px solid var(--ks-paper-border);
+        border-radius: var(--ks-radius-xl); padding: 14px;
+        display: flex; flex-direction: column; gap: 10px;
+        min-height: 110px; max-height: 300px; overflow-y: auto;
+      }
+      .bubble {
+        max-width: 86%; padding: 10px 14px; border-radius: var(--ks-radius-xl);
+        font-size: 14px; line-height: 1.45; border: 1px solid transparent;
+      }
+      .bubble.farmer {
+        align-self: flex-end;
+        background: rgb(var(--ks-secondary-fixed-rgb) / 0.42);
+        border-color: rgb(var(--ks-mustard-border-rgb) / 0.45);
+        color: var(--ks-on-surface);
+      }
+      .bubble.bot {
+        align-self: flex-start;
+        background: var(--ks-surface-lowest); border-color: var(--ks-paper-border);
+        color: var(--ks-on-surface); box-shadow: var(--ks-shadow-card);
+      }
+
+      /* 3-Column Mic Guide */
+      .guide-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+      @media (min-width: 768px) { .guide-grid { grid-template-columns: repeat(3, 1fr); } }
+      .guide-item {
+        background: var(--ks-surface-low); border: 1px solid var(--ks-paper-border);
+        border-radius: var(--ks-radius-xl); padding: 14px;
+      }
+      .guide-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ks-primary); }
+
+      /* Sidebar WhatsApp + Photo + Tips */
+      .wa-btn-row { display: flex; flex-direction: column; gap: 10px; }
+      .wa-link-btn {
+        min-height: 46px; width: 100%; border-radius: var(--ks-radius-lg); padding: 10px 14px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        text-decoration: none; font-size: 13px; font-weight: 700; text-transform: uppercase;
+        letter-spacing: 0.04em; background: var(--ks-surface-container); color: var(--ks-on-surface);
+        border: 1.5px solid var(--ks-mustard-ink);
+      }
+      .wa-link-btn.wa-primary {
+        background: var(--ks-tertiary); color: var(--ks-on-tertiary);
+        border-color: var(--ks-on-tertiary-fixed-variant); box-shadow: var(--ks-shadow-tactile);
+      }
+      .wa-link-btn.wa-primary:hover { background: var(--ks-tertiary-container); }
+
+      .photo-card {
+        border-radius: var(--ks-radius-2xl); overflow: hidden;
+        border: 1px solid var(--ks-paper-border); background: var(--ks-surface-lowest);
+        box-shadow: var(--ks-shadow-card);
+      }
+      .photo-wrap { position: relative; height: 190px; background: var(--ks-charcoal); }
+      .photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .photo-scrim {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(30,26,23,0.1) 0%, rgba(30,26,23,0.85) 100%);
+      }
+      .photo-caption {
+        position: absolute; left: 16px; right: 16px; bottom: 14px; color: var(--ks-wood-white);
+      }
+
+      /* Footer */
+      .site-footer {
+        background: var(--ks-inverse-surface); color: var(--ks-inverse-on-surface);
+        border-top: 1px solid rgba(255,255,255,0.1); padding: 36px 0;
+      }
+      .footer-bottom {
+        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+        background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+        border-radius: var(--ks-radius-xl); padding: 14px 16px; font-size: 12px;
+        color: var(--ks-surface-variant);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Shared Heritage Header -->
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="/" class="brand-link">
+          <img src="/assets/images/heritage-seal.webp" alt="Kisan Saathi Seal" class="brand-seal" width="36" height="36" />
+          <div>
+            <div class="brand-title" id="brandTitleText">Kisan Saathi</div>
+            <div class="brand-sub" id="brandSubText">Agrarian Grievance Support</div>
+          </div>
+        </a>
+
+        <div class="header-nav">
+          <a id="homeLink" href="/" class="nav-link">← Home</a>
+          <a id="trackLink" href="/track" class="nav-link">Track Status</a>
+          <span class="nav-link active-pill" id="voiceNavBadge">Voice Call</span>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" data-ui-lang="en">EN</button>
+            <button type="button" data-ui-lang="hi">हिन्दी</button>
+            <button type="button" data-ui-lang="mr">मराठी</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Utility Context Strip -->
+    <div class="context-bar">
+      <div class="wrap context-inner">
+        <span style="font-size:12px; font-weight:700; color:var(--ks-on-surface-variant);" id="callBannerTag">
+          Call Kisan Saathi • Browser Audio Relay
+        </span>
+        <span class="context-badge">
+          <span class="pulse-dot"></span>
+          <span id="relayStatusLabel">Browser Microphone Ready • No App Required</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-section">
+      <div class="wrap">
+        <div class="terminal-grid">
+          <!-- Left 8 Cols: Primary Terminal + Guidance -->
+          <div class="col-stack">
+            <div class="paper-panel">
+              <div class="archival-strip">
+                <div>
+                  <div class="archival-eyebrow" id="archivalLineTag">Call Kisan Saathi • Line 04-B</div>
+                  <div class="archival-sub" id="archivalSubTag">Direct browser audio or speech intake</div>
+                </div>
+                <span class="enc-tag" id="integrityPill">Internal ID First • Honest Routing</span>
+              </div>
+
+              <h1 id="heading">Web Voice Call — Kisan Saathi</h1>
+              <p id="subtitle" class="sub">Tap Start Speaking, speak your full answer, then tap Stop &amp; Send.</p>
+
+              <!-- Phone & Dialect Inputs -->
+              <div class="inputs-panel">
+                <div>
+                  <label id="phoneLabel" for="phone" class="field-label">Farmer Mobile Number</label>
+                  <input id="phone" type="tel" value="+91" placeholder="+919876543210" class="ks-input" />
+                  <div id="phoneHelperNote" class="field-hint">Used to link your Kisan Saathi tracking ID.</div>
+                </div>
+                <div>
+                  <label id="langLabel" for="lang" class="field-label">Language</label>
+                  <select id="lang" class="ks-input">
+                    <option value="mr">Marathi (मराठी)</option>
+                    <option value="hi">Hindi (हिन्दी)</option>
+                    <option value="en">English</option>
+                  </select>
+                  <div id="langHelperNote" class="field-hint">Supports Marathi, Hindi, and English speech.</div>
+                </div>
+              </div>
+
+              <!-- Pulsing Audio Dial Centerpiece -->
+              <div class="dial-stage">
+                <div class="dial-outer" id="dialOuter">
+                  <div class="ring-pulse"></div>
+                  <div class="ring-mid"></div>
+                  <div class="dial-frame">
+                    <button type="button" id="micRingBtn" class="mic-core-btn" aria-label="Toggle voice recording">
+                      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="2" width="6" height="12" rx="3" />
+                        <path d="M5 10v2a7 7 0 0 0 14 0v-2" />
+                        <line x1="12" y1="19" x2="12" y2="22" />
+                        <line x1="8" y1="22" x2="16" y2="22" />
+                      </svg>
+                      <span class="mic-core-label" id="ringStateLabel">Ready</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Waveform Frequency Feed & Timer -->
+                <div class="freq-pill" aria-hidden="true">
+                  <span class="freq-label" id="voiceFeedLabel">Voice Feed:</span>
+                  <div class="bar-freq" style="height:10px;background:var(--ks-primary);"></div>
+                  <div class="bar-freq" style="height:16px;background:var(--ks-mustard);"></div>
+                  <div class="bar-freq" style="height:22px;background:var(--ks-primary-container);"></div>
+                  <div class="bar-freq" style="height:12px;background:var(--ks-tertiary-container);"></div>
+                  <div class="bar-freq" style="height:18px;background:var(--ks-primary);"></div>
+                  <div class="bar-freq" style="height:9px;background:var(--ks-secondary);"></div>
+                  <div class="bar-freq" style="height:14px;background:var(--ks-tertiary);"></div>
+                  <span class="timer-val" id="timerDisplay">00:00</span>
+                </div>
+
+                <div id="status" class="status-note">Ready — enter your mobile number and tap Start Speaking</div>
+              </div>
+
+              <!-- Action Controls -->
+              <div class="action-bar">
+                <button id="callBtn" type="button" class="btn-primary-cta">Start Speaking</button>
+                <button id="resetBtn" type="button" class="btn-secondary-cta">New Call</button>
+              </div>
+
+              <div id="errorBox" class="err-box" role="alert"></div>
+              <div id="regBox" class="reg-box"></div>
+              <audio id="player" controls style="width:100%; margin-top:14px; display:none;"></audio>
+              <div id="log" class="log-stream" aria-live="polite"></div>
+            </div>
+
+            <!-- 3-Language Microphone Permission Guidance Box -->
+            <div class="paper-card">
+              <h2 id="micGuideTitle" style="font-size:19px; color:var(--ks-primary); margin-bottom:4px;">
+                Microphone Access Guidance / परवानगी मार्गदर्शक
+              </h2>
+              <div class="guide-grid">
+                <div class="guide-item">
+                  <div class="guide-tag">English Notice</div>
+                  <p style="font-size:14px; font-weight:700; margin:6px 0 4px;">Allow microphone access when prompted by your browser.</p>
+                  <p style="font-size:13px; color:var(--ks-on-surface-variant); margin:0;">Click <strong>Allow</strong> when prompted at the top of Chrome, Safari, or Edge.</p>
+                </div>
+                <div class="guide-item">
+                  <div class="guide-tag">मराठी सूचना</div>
+                  <p style="font-size:14px; font-weight:700; margin:6px 0 4px;">ब्राउझरने विचारल्यावर मायक्रोफोन परवानगी द्या.</p>
+                  <p style="font-size:13px; color:var(--ks-on-surface-variant); margin:0;">वर दिसणाऱ्या सूचनेवर <strong>परवानगी द्या (Allow)</strong> दाबा.</p>
+                </div>
+                <div class="guide-item">
+                  <div class="guide-tag">हिन्दी निर्देश</div>
+                  <p style="font-size:14px; font-weight:700; margin:6px 0 4px;">ब्राउज़र पूछे जाने पर माइक्रोफ़ोन की अनुमति दें।</p>
+                  <p style="font-size:13px; color:var(--ks-on-surface-variant); margin:0;">ऊपर दिखाई देने वाले बॉक्स में <strong>स्वीकार करें (Allow)</strong> चुनें।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 4 Cols: WhatsApp Fallback + Photo Card + Tips -->
+          <aside class="col-stack">
+            <div class="paper-card">
+              <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--ks-tertiary);" id="waSidebarEyebrow">
+                Quick Audio Voice Note
+              </span>
+              <h2 id="waSidebarTitle" style="font-size:20px; margin:4px 0 8px;">Prefer WhatsApp?</h2>
+              <p id="waSidebarDesc" style="font-size:14px; color:var(--ks-on-surface-variant); margin:0 0 14px;">
+                If your mobile signal is patchy in the field, send a text, voice note, or photo directly on WhatsApp.
+              </p>
+              <div id="waNumberDisplay" style="background:var(--ks-surface-low); border:1px solid var(--ks-paper-border); border-radius:var(--ks-radius-lg); padding:10px 12px; margin-bottom:12px; font-size:13px; display:none;"></div>
+              <div id="waLinks" class="wa-btn-row"></div>
+            </div>
+
+            <div class="photo-card">
+              <div class="photo-wrap">
+                <img src="/assets/images/voice-farmer.webp" alt="Indian farmer speaking on a mobile phone beside an irrigation canal" loading="lazy" width="512" height="279" />
+                <div class="photo-scrim"></div>
+                <div class="photo-caption">
+                  <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--ks-secondary-fixed);" id="photoEyebrow">
+                    Voice To Action
+                  </div>
+                  <div style="font-family:var(--ks-font-display); font-weight:700; font-size:16px; line-height:1.3;" id="photoTitle">
+                    Your spoken grievance is transcribed into structured Kisan Saathi dossiers.
+                  </div>
+                </div>
+              </div>
+              <div style="padding:12px 16px; background:var(--ks-surface-low); font-size:12px; color:var(--ks-on-surface-variant);" id="photoSubnote">
+                Supports Marathi, Hindi, and English with honest internal ID tracking.
+              </div>
+            </div>
+
+            <div class="paper-card" style="background:var(--ks-surface-high);">
+              <h2 id="tipsHeading" style="font-size:15px; color:var(--ks-primary); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">
+                Call Recommendations
+              </h2>
+              <ul id="tipsList" style="margin:0; padding-left:18px; font-size:13px; color:var(--ks-on-surface); display:flex; flex-direction:column; gap:8px;">
+                <li>Mention your Taluka and Village name clearly.</li>
+                <li>State the issue category (Seeds, PM-KISAN, PMFBY, Irrigation, Crop Damage).</li>
+                <li>Step away from heavy pump or tractor noise while speaking.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-bottom">
+          <span id="footerNotice">Official Notice: Kisan Saathi is an assistance and grievance transcription tool, not a government body.</span>
+          <strong style="color:var(--ks-secondary-fixed);" id="footerBrand">Kisan Saathi</strong>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const I18N = {
+        en: {
+          pageTitle: "Call Kisan Saathi",
+          brandTitle: "Kisan Saathi",
+          brandSub: "Agrarian Grievance Support",
+          homeLink: "← Home",
+          trackLink: "Track Status",
+          voiceNav: "Voice Call",
+          bannerTag: "Call Kisan Saathi • Browser Audio Relay",
+          relayStatus: "Browser Microphone Ready • No App Required",
+          archivalLine: "Call Kisan Saathi • Line 04-B",
+          archivalSub: "Direct browser audio or speech intake",
+          integrityPill: "Internal ID First • Honest Routing",
+          heading: "Web Voice Call — Kisan Saathi",
+          subtitle: "Tap Start Speaking, speak your full answer, then tap Stop & Send.",
+          phoneLabel: "Farmer Mobile Number",
+          phoneHelper: "Used to link your Kisan Saathi tracking ID.",
+          langLabel: "Language",
+          langHelper: "Supports Marathi, Hindi, and English speech.",
+          langMr: "Marathi (मराठी)",
+          langHi: "Hindi (हिन्दी)",
+          langEn: "English",
+          startBtn: "Start Speaking",
+          stopBtn: "Stop & Send",
+          newCallBtn: "New Call",
+          ringReady: "Ready",
+          ringLive: "Live",
+          voiceFeed: "Voice Feed:",
+          micGuideTitle: "Microphone Access Guidance / परवानगी मार्गदर्शक",
+          waEyebrow: "Quick Audio Voice Note",
+          waTitle: "Prefer WhatsApp?",
+          waDesc: "If your mobile signal is patchy in the field, send a text, voice note, or photo directly on WhatsApp.",
+          photoEyebrow: "Voice To Action",
+          photoTitle: "Your spoken grievance is transcribed into structured Kisan Saathi dossiers.",
+          photoSubnote: "Supports Marathi, Hindi, and English with honest internal ID tracking.",
+          tipsHeading: "Call Recommendations",
+          tip1: "Mention your Taluka and Village name clearly.",
+          tip2: "State the issue category (Seeds, PM-KISAN, PMFBY, Irrigation, Crop Damage).",
+          tip3: "Step away from heavy pump or tractor noise while speaking.",
+          footerNotice: "Official Notice: Kisan Saathi is an assistance and grievance transcription tool, not a government body.",
+          statusReady: "Ready — enter your mobile number and tap Start Speaking",
+          statusReadyShort: "Ready",
+          statusNewCall: "Ready for a new call",
+          statusFinishing: "Finishing...",
+          statusSendingVoice: "Sending voice turn...",
+          statusSendingAnswer: "Sending your answer...",
+          statusListening: "Listening... speak your full answer, then tap Stop & Send",
+          statusListeningPreview: 'Listening: "{text}"',
+          statusStageLatency: "Stage: {stage} | Turn latency: {ms} ms",
+          statusError: "Error",
+          registeredLabel: "Registered (Internal Kisan Saathi ID):",
+          trackArrow: "Track Status →",
+          joinSandbox: "1. Join Sandbox ↗",
+          waBtn: "Chat on WhatsApp ({number}) ↗",
+          waNumberPrefix: "Direct Channel:",
+          waUnconfigured: "WhatsApp number not configured in .env.",
+          errPhone: "Please enter your 10+ digit mobile number (e.g. +919876543210).",
+          errUnclear: "Could not hear speech clearly. Tap Start Speaking and try again.",
+          errRequest: "Voice call request failed.",
+          errNetwork: "Network error communicating with Kisan Saathi.",
+          errSpeechEdge:
+            "Browser speech service is blocked here ('network' error in Edge/embedded browsers). Open this URL in Google Chrome, OR add GROQ_API_KEY + STT_PROVIDER=groq in .env to enable server Whisper voice in every browser.",
+          errSpeechGeneric: "Speech recognition error ({error}). Ensure mic permission is allowed.",
+          errSpeechUnsupported:
+            "Live browser speech recognition requires Chrome/Edge or setting STT_PROVIDER=groq/openai in .env.",
+          errMicDenied: "Microphone access denied or unavailable (HTTPS required on mobile).",
+        },
+        hi: {
+          pageTitle: "किसान साथी कॉल करें",
+          brandTitle: "किसान साथी",
+          brandSub: "किसान शिकायत सहायता केंद्र",
+          homeLink: "← मुख्य पृष्ठ",
+          trackLink: "स्थिति जांचें",
+          voiceNav: "वॉइस कॉल",
+          bannerTag: "किसान साथी • ब्राउज़र ऑडियो माध्यम",
+          relayStatus: "ब्राउज़र माइक तैयार • कोई ऐप आवश्यक नहीं",
+          archivalLine: "किसान साथी वॉइस डेस्क • लाइन 04-B",
+          archivalSub: "सीधे ब्राउज़र माइक्रोफोन से बोलें",
+          integrityPill: "पहले आंतरिक आईडी • सही पोर्टल मार्गदर्शन",
+          heading: "वेब वॉइस कॉल — किसान साथी",
+          subtitle: "बोलना शुरू करें दबाएं, पूरा उत्तर बोलें, फिर रोकें और भेजें दबाएं।",
+          phoneLabel: "किसान मोबाइल नंबर",
+          phoneHelper: "आपका किसान साथी ट्रैकिंग नंबर जोड़ने के लिए उपयोगी।",
+          langLabel: "भाषा",
+          langHelper: "मराठी, हिन्दी और अंग्रेज़ी भाषा समर्थित है।",
+          langMr: "मराठी (Marathi)",
+          langHi: "हिन्दी (Hindi)",
+          langEn: "अंग्रेज़ी (English)",
+          startBtn: "बोलना शुरू करें",
+          stopBtn: "रोकें और भेजें",
+          newCallBtn: "नई कॉल",
+          ringReady: "तैयार",
+          ringLive: "सक्रिय",
+          voiceFeed: "वॉइस स्तर:",
+          micGuideTitle: "माइक्रोफोन अनुमति मार्गदर्शन",
+          waEyebrow: "त्वरित वॉइस नोट माध्यम",
+          waTitle: "व्हाट्सऐप उपयोग करना चाहते हैं?",
+          waDesc: "यदि खेत में नेटवर्क कमजोर है, तो आप व्हाट्सऐप पर टेक्स्ट, वॉइस नोट या फोटो सीधे भेज सकते हैं।",
+          photoEyebrow: "आवाज़ से कार्रवाई",
+          photoTitle: "आपकी बोली हुई शिकायत व्यवस्थित किसान साथी फाइल में दर्ज होती है।",
+          photoSubnote: "मराठी, हिन्दी और अंग्रेज़ी भाषा तथा ईमानदार आंतरिक कोड ट्रैकिंग समर्थित।",
+          tipsHeading: "कॉल के लिए उपयोगी सुझाव",
+          tip1: "अपनी तहसील/तालुका और गाँव का नाम स्पष्ट बोलें।",
+          tip2: "समस्या का प्रकार बताएं (बीज, पीएम-किसान, फसल बीमा, सिंचाई, फसल नुकसान)।",
+          tip3: "साफ आवाज़ के लिए पंप या ट्रैक्टर के शोर से थोड़ी दूरी रखें।",
+          footerNotice: "आधिकारिक सूचना: किसान साथी एक शिकायत सहायता व मार्गदर्शन उपकरण है, कोई सरकारी संस्था नहीं।",
+          statusReady: "तैयार — मोबाइल नंबर लिखें और बोलना शुरू करें दबाएं",
+          statusReadyShort: "तैयार",
+          statusNewCall: "नई कॉल के लिए तैयार",
+          statusFinishing: "समाप्त हो रहा है...",
+          statusSendingVoice: "वॉइस संदेश भेजा जा रहा है...",
+          statusSendingAnswer: "आपका उत्तर भेजा जा रहा है...",
+          statusListening: "सुन रहे हैं... पूरा बोलें और फिर रोकें व भेजें दबाएं",
+          statusListeningPreview: 'सुन रहे हैं: "{text}"',
+          statusStageLatency: "चरण: {stage} | प्रतिक्रिया समय: {ms} ms",
+          statusError: "त्रुटि",
+          registeredLabel: "पंजीकृत (आंतरिक किसान साथी आईडी):",
+          trackArrow: "स्थिति जांचें →",
+          joinSandbox: "1. सैंडबॉक्स जुड़ें ↗",
+          waBtn: "व्हाट्सऐप ({number}) ↗",
+          waNumberPrefix: "सीधा चैनल:",
+          waUnconfigured: ".env में व्हाट्सऐप नंबर कॉन्फ़िगर नहीं है।",
+          errPhone: "कृपया 10+ अंकों का मोबाइल नंबर दर्ज करें (जैसे +919876543210)।",
+          errUnclear: "आवाज़ स्पष्ट नहीं सुनाई दी। बोलना शुरू करें दबाकर फिर प्रयास करें।",
+          errRequest: "वॉइस कॉल अनुरोध विफल रहा।",
+          errNetwork: "किसान साथी से संपर्क करने में नेटवर्क त्रुटि।",
+          errSpeechEdge:
+            "इस ब्राउज़र में स्पीच सेवा अवरुद्ध है (Edge 'network' त्रुटि)। Google Chrome खोलें या .env में GROQ_API_KEY + STT_PROVIDER=groq जोड़ें।",
+          errSpeechGeneric: "वॉइस पहचान त्रुटि ({error})। माइक अनुमति जांचें।",
+          errSpeechUnsupported:
+            "लाइव ब्राउज़र वॉइस के लिए Chrome/Edge या .env में STT_PROVIDER=groq/openai आवश्यक है।",
+          errMicDenied: "माइक्रोफोन अनुमति नहीं मिली (मोबाइल पर HTTPS आवश्यक है)।",
+        },
+        mr: {
+          pageTitle: "किसान साथी कॉल करा",
+          brandTitle: "किसान साथी",
+          brandSub: "शेतकरी तक्रार मदत केंद्र",
+          homeLink: "← मुख्यपृष्ठ",
+          trackLink: "स्थिती तपासा",
+          voiceNav: "व्हॉइस कॉल",
+          bannerTag: "किसान साथी • ब्राउझर ऑडिओ माध्यम",
+          relayStatus: "ब्राउझर माइक तयार • वेगळ्या ॲपची गरज नाही",
+          archivalLine: "किसान साथी व्हॉइस डेस्क • लाईन 04-B",
+          archivalSub: "थेट ब्राउझर माइकवरून संवाद साधा",
+          integrityPill: "प्रथम अंतर्गत आयडी • अचूक मार्गदर्शन",
+          heading: "वेब व्हॉइस कॉल — किसान साथी",
+          subtitle: "बोलणे सुरू करा दाबा, संपूर्ण उत्तर बोला आणि नंतर थांबवा व पाठवा दाबा.",
+          phoneLabel: "शेतकरी मोबाईल क्रमांक",
+          phoneHelper: "तुमचा किसान साथी संदर्भ क्रमांक जोडण्यासाठी उपयुक्त.",
+          langLabel: "भाषा",
+          langHelper: "मराठी, हिंदी आणि इंग्रजी भाषा समर्थित आहेत.",
+          langMr: "मराठी (Marathi)",
+          langHi: "हिन्दी (Hindi)",
+          langEn: "इंग्रजी (English)",
+          startBtn: "बोलणे सुरू करा",
+          stopBtn: "थांबवा व पाठवा",
+          newCallBtn: "नवीन कॉल",
+          ringReady: "तयार",
+          ringLive: "सुरू",
+          voiceFeed: "आवाज पातळी:",
+          micGuideTitle: "मायक्रोफोन परवानगी मार्गदर्शक",
+          waEyebrow: "त्वरित व्हॉइस नोट माध्यम",
+          waTitle: "व्हॉट्सॲप वापरायचे आहे का?",
+          waDesc: "शेतात नेटवर्क कमी असल्यास तुम्ही थेट व्हॉट्सॲपवर मेसेज, व्हॉइस नोट किंवा फोटो पाठवू शकता.",
+          photoEyebrow: "आवाजातून कृती",
+          photoTitle: "तुमची तक्रार थेट किसान साथीच्या नोंदवहीत अचूक लिहिली जाते.",
+          photoSubnote: "मराठी, हिंदी आणि इंग्रजी भाषा आणि पारदर्शक अंतर्गत क्रमांक ट्रॅकिंग.",
+          tipsHeading: "कॉलसाठी महत्त्वाच्या सूचना",
+          tip1: "तुमच्या तालुक्याचे आणि गावाचे नाव स्पष्ट बोला.",
+          tip2: "समस्येचा प्रकार सांगा (बियाणे, पीएम-किसान, पीक विमा, सिंचन, पीक नुकसान).",
+          tip3: "स्पष्ट आवाजासाठी पंप किंवा ट्रॅक्टरच्या आवाजापासून दूर थांबून बोला.",
+          footerNotice: "अधिकृत सूचना: किसान साथी हे तक्रार मदत व मसुदा साधन आहे, ती सरकारी संस्था नाही.",
+          statusReady: "तयार — मोबाईल नंबर लिहा आणि बोलणे सुरू करा दाबा",
+          statusReadyShort: "तयार",
+          statusNewCall: "नवीन कॉलसाठी तयार",
+          statusFinishing: "पूर्ण होत आहे...",
+          statusSendingVoice: "व्हॉइस पाठवत आहे...",
+          statusSendingAnswer: "तुमचे उत्तर पाठवत आहे...",
+          statusListening: "ऐकत आहे... पूर्ण बोला आणि नंतर थांबवा व पाठवा दाबा",
+          statusListeningPreview: 'ऐकत आहे: "{text}"',
+          statusStageLatency: "पायरी: {stage} | प्रतिसाद वेळ: {ms} ms",
+          statusError: "त्रुटी",
+          registeredLabel: "नोंदणी झाली (अंतर्गत किसान साथी आयडी):",
+          trackArrow: "स्थिती तपासा →",
+          joinSandbox: "1. सँडबॉक्स जोडा ↗",
+          waBtn: "व्हॉट्सॲप ({number}) ↗",
+          waNumberPrefix: "थेट मदत क्रमांक:",
+          waUnconfigured: ".env मध्ये व्हॉट्सॲप क्रमांक सेट केलेला नाही.",
+          errPhone: "कृपया १०+ अंकांचा मोबाईल क्रमांक लिहा (उदा. +919876543210).",
+          errUnclear: "आवाज स्पष्ट ऐकू आला नाही. बोलणे सुरू करा दाबून पुन्हा प्रयत्न करा.",
+          errRequest: "व्हॉइस कॉल विनंती अयशस्वी.",
+          errNetwork: "किसान साथीशी संपर्क साधताना नेटवर्क त्रुटि.",
+          errSpeechEdge:
+            "या ब्राउझरमध्ये स्पीच सेवा ब्लॉक आहे (Edge 'network' त्रुटि). Google Chrome उघडा किंवा .env मध्ये GROQ_API_KEY + STT_PROVIDER=groq जोडा.",
+          errSpeechGeneric: "व्हॉइस ओळख त्रुटि ({error}). माइक परवानगी तपासा.",
+          errSpeechUnsupported:
+            "लाइव्ह ब्राउझर व्हॉइससाठी Chrome/Edge किंवा .env मध्ये STT_PROVIDER=groq/openai आवश्यक आहे.",
+          errMicDenied: "मायक्रोफोन परवानगी नाकारली किंवा उपलब्ध नाही (मोबाईलवर HTTPS आवश्यक आहे).",
+        },
+      };
+
+      const btn = document.getElementById("callBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const micRingBtn = document.getElementById("micRingBtn");
+      const dialOuter = document.getElementById("dialOuter");
+      const ringStateLabel = document.getElementById("ringStateLabel");
+      const timerDisplay = document.getElementById("timerDisplay");
+      const freqBars = document.querySelectorAll(".bar-freq");
+      const statusEl = document.getElementById("status");
+      const errorBox = document.getElementById("errorBox");
+      const regBox = document.getElementById("regBox");
+      const logEl = document.getElementById("log");
+      const player = document.getElementById("player");
+      const waLinks = document.getElementById("waLinks");
+      const waNumberDisplay = document.getElementById("waNumberDisplay");
+      const langSelect = document.getElementById("lang");
+
+      let uiLang = ["en", "hi", "mr"].includes(localStorage.getItem("ks_ui_lang"))
+        ? localStorage.getItem("ks_ui_lang")
+        : "en";
+
+      let mediaRecorder = null;
+      let speechRec = null;
+      let isListening = false;
+      let userStopped = false;
+      let committedTranscript = "";
+      let currentTranscript = "";
+      let chunks = [];
+      let conversationId = null;
+      let publicConfig = null;
+      let lastRegCode = null;
+      let callSeconds = 0;
+      let timerInterval = null;
+      let waveInterval = null;
+
+      const LOCALES = { mr: "mr-IN", hi: "hi-IN", en: "en-IN" };
+
+      function tr(key, vars = {}) {
+        const table = I18N[uiLang] || I18N.en;
+        return String(table[key] || I18N.en[key] || "").replace(/\{(\w+)\}/g, (_, k) =>
+          Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : `{${k}}`
+        );
+      }
+
+      function startDialVisuals() {
+        dialOuter.classList.add("is-live");
+        ringStateLabel.textContent = tr("ringLive");
+        callSeconds = 0;
+        timerDisplay.textContent = "00:00";
+        clearInterval(timerInterval);
+        clearInterval(waveInterval);
+        timerInterval = setInterval(() => {
+          callSeconds += 1;
+          const m = String(Math.floor(callSeconds / 60)).padStart(2, "0");
+          const s = String(callSeconds % 60).padStart(2, "0");
+          timerDisplay.textContent = `${m}:${s}`;
+        }, 1000);
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          waveInterval = setInterval(() => {
+            freqBars.forEach((bar) => {
+              bar.style.height = `${Math.floor(Math.random() * 20) + 6}px`;
+            });
+          }, 180);
+        }
+      }
+
+      function stopDialVisuals() {
+        dialOuter.classList.remove("is-live");
+        ringStateLabel.textContent = tr("ringReady");
+        clearInterval(timerInterval);
+        clearInterval(waveInterval);
+        [10, 16, 22, 12, 18, 9, 14].forEach((h, i) => {
+          if (freqBars[i]) freqBars[i].style.height = `${h}px`;
+        });
+      }
+
+      function renderWaLinks() {
+        waLinks.innerHTML = "";
+        waNumberDisplay.style.display = "none";
+        if (!publicConfig) return;
+        if (publicConfig.whatsapp_number) {
+          waNumberDisplay.innerHTML = `<strong>${tr("waNumberPrefix")}</strong> <span style="font-family:var(--ks-font-mono);color:var(--ks-tertiary);font-weight:700;">${publicConfig.whatsapp_number}</span>`;
+          waNumberDisplay.style.display = "block";
+        }
+        if (publicConfig.whatsapp_sandbox_join_url) {
+          const j = document.createElement("a");
+          j.className = "wa-link-btn";
+          j.href = publicConfig.whatsapp_sandbox_join_url;
+          j.target = "_blank";
+          j.rel = "noreferrer";
+          j.textContent = tr("joinSandbox");
+          waLinks.appendChild(j);
+        }
+        if (publicConfig.whatsapp_url) {
+          const a = document.createElement("a");
+          a.className = "wa-link-btn wa-primary";
+          a.href = publicConfig.whatsapp_url;
+          a.target = "_blank";
+          a.rel = "noreferrer";
+          a.textContent = tr("waBtn", { number: publicConfig.whatsapp_number });
+          waLinks.appendChild(a);
+        } else {
+          const note = document.createElement("div");
+          note.style.fontSize = "12px";
+          note.style.color = "var(--ks-on-surface-variant)";
+          note.textContent = tr("waUnconfigured");
+          waLinks.appendChild(note);
+        }
+      }
+
+      function applyUiTranslations(syncSpeechLang = false) {
+        document.documentElement.lang = uiLang;
+        document.title = tr("pageTitle");
+        document.getElementById("brandTitleText").textContent = tr("brandTitle");
+        document.getElementById("brandSubText").textContent = tr("brandSub");
+        document.getElementById("homeLink").textContent = tr("homeLink");
+        document.getElementById("trackLink").textContent = tr("trackLink");
+        document.getElementById("voiceNavBadge").textContent = tr("voiceNav");
+        document.getElementById("callBannerTag").textContent = tr("bannerTag");
+        document.getElementById("relayStatusLabel").textContent = tr("relayStatus");
+        document.getElementById("archivalLineTag").textContent = tr("archivalLine");
+        document.getElementById("archivalSubTag").textContent = tr("archivalSub");
+        document.getElementById("integrityPill").textContent = tr("integrityPill");
+        document.getElementById("heading").textContent = tr("heading");
+        document.getElementById("subtitle").textContent = tr("subtitle");
+        document.getElementById("phoneLabel").textContent = tr("phoneLabel");
+        document.getElementById("phoneHelperNote").textContent = tr("phoneHelper");
+        document.getElementById("langLabel").textContent = tr("langLabel");
+        document.getElementById("langHelperNote").textContent = tr("langHelper");
+        langSelect.options[0].textContent = tr("langMr");
+        langSelect.options[1].textContent = tr("langHi");
+        langSelect.options[2].textContent = tr("langEn");
+        if (syncSpeechLang) {
+          langSelect.value = uiLang;
+        }
+        resetBtn.textContent = tr("newCallBtn");
+        btn.textContent = isListening ? tr("stopBtn") : tr("startBtn");
+        ringStateLabel.textContent = isListening ? tr("ringLive") : tr("ringReady");
+        document.getElementById("voiceFeedLabel").textContent = tr("voiceFeed");
+        document.getElementById("micGuideTitle").textContent = tr("micGuideTitle");
+        document.getElementById("waSidebarEyebrow").textContent = tr("waEyebrow");
+        document.getElementById("waSidebarTitle").textContent = tr("waTitle");
+        document.getElementById("waSidebarDesc").textContent = tr("waDesc");
+        document.getElementById("photoEyebrow").textContent = tr("photoEyebrow");
+        document.getElementById("photoTitle").textContent = tr("photoTitle");
+        document.getElementById("photoSubnote").textContent = tr("photoSubnote");
+        document.getElementById("tipsHeading").textContent = tr("tipsHeading");
+        const tipsList = document.getElementById("tipsList");
+        tipsList.children[0].textContent = tr("tip1");
+        tipsList.children[1].textContent = tr("tip2");
+        tipsList.children[2].textContent = tr("tip3");
+        document.getElementById("footerNotice").textContent = tr("footerNotice");
+        document.getElementById("footerBrand").textContent = tr("brandTitle");
+        if (!isListening && !conversationId) {
+          statusEl.textContent = tr("statusReady");
+        }
+        document.querySelectorAll("[data-ui-lang]").forEach((el) => {
+          el.classList.toggle("active", el.getAttribute("data-ui-lang") === uiLang);
+        });
+        if (lastRegCode) {
+          regBox.innerHTML = `<strong>${tr("registeredLabel")}</strong> <code>${lastRegCode}</code> — <a href="/track">${tr("trackArrow")}</a>`;
+        }
+        renderWaLinks();
+      }
+
+      document.querySelectorAll("[data-ui-lang]").forEach((el) => {
+        el.addEventListener("click", () => {
+          uiLang = el.getAttribute("data-ui-lang") || "en";
+          localStorage.setItem("ks_ui_lang", uiLang);
+          applyUiTranslations(true);
+        });
+      });
+
+      applyUiTranslations(true);
+
+      function combineSpeechSegments(segments) {
+        let acc = "";
+        for (const raw of segments || []) {
+          const seg = String(raw || "").trim();
+          if (!seg) continue;
+          if (!acc) {
+            acc = seg;
+            continue;
+          }
+          const accLower = acc.toLowerCase();
+          const segLower = seg.toLowerCase();
+          if (segLower.startsWith(accLower)) {
+            acc = seg;
+          } else if (accLower === segLower || accLower.endsWith(" " + segLower) || accLower.endsWith(segLower)) {
+            continue;
+          } else {
+            acc = acc + " " + seg;
+          }
+        }
+        return acc.trim();
+      }
+
+      function speakFallback(text, lang) {
+        if (!text || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = LOCALES[lang] || "mr-IN";
+          window.speechSynthesis.speak(utter);
+        } catch {}
+      }
+
+      function addBubble(cls, text) {
+        const div = document.createElement("div");
+        div.className = "bubble " + cls;
+        div.textContent = text;
+        logEl.appendChild(div);
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      function showRegistration(actions) {
+        const reg = (actions || []).find((a) => a.tool === "confirm_and_register" && a.registered);
+        if (reg) {
+          lastRegCode = reg.complaint_code;
+          regBox.innerHTML = `<strong>${tr("registeredLabel")}</strong> <code>${reg.complaint_code}</code> — <a href="/track">${tr("trackArrow")}</a>`;
+          regBox.style.display = "block";
+        }
+      }
+
+      fetch("/api/public/config")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((cfg) => {
+          if (!cfg) return;
+          publicConfig = cfg;
+          renderWaLinks();
+        })
+        .catch(() => {});
+
+      async function flushSpeechTurn() {
+        const transcript = combineSpeechSegments([committedTranscript, currentTranscript]);
+        committedTranscript = "";
+        currentTranscript = "";
+        isListening = false;
+        stopDialVisuals();
+        btn.classList.remove("recording");
+        btn.textContent = tr("startBtn");
+
+        if (!transcript) {
+          errorBox.textContent = tr("errUnclear");
+          errorBox.style.display = "block";
+          statusEl.textContent = tr("statusReadyShort");
+          return;
+        }
+
+        const phone = document.getElementById("phone").value.trim();
+        const lang = langSelect.value;
+        addBubble("farmer", transcript);
+        statusEl.textContent = tr("statusSendingAnswer");
+        try {
+          const t0 = performance.now();
+          const resp = await fetch("/api/webchat/turn", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              phone,
+              text: transcript,
+              conversation_id: conversationId,
+              lang_hint: lang,
+            }),
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            errorBox.textContent = data.detail || tr("errRequest");
+            errorBox.style.display = "block";
+            statusEl.textContent = tr("statusError");
+            return;
+          }
+          conversationId = data.conversation_id;
+          addBubble("bot", data.reply_text + " [" + data.stage + "]");
+          statusEl.textContent = tr("statusStageLatency", {
+            stage: data.stage,
+            ms: Math.round(performance.now() - t0),
+          });
+          showRegistration(data.actions);
+          speakFallback(data.reply_text, data.lang || lang);
+        } catch {
+          errorBox.textContent = tr("errNetwork");
+          errorBox.style.display = "block";
+          statusEl.textContent = tr("statusError");
+        }
+      }
+
+      function startSpeechSession(SpeechRec, lang) {
+        const rec = new SpeechRec();
+        rec.lang = LOCALES[lang] || "mr-IN";
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        speechRec = rec;
+
+        rec.onresult = (ev) => {
+          const segs = [];
+          for (let i = 0; i < ev.results.length; i++) {
+            const seg = (ev.results[i]?.[0]?.transcript || "").trim();
+            if (seg) segs.push(seg);
+          }
+          currentTranscript = combineSpeechSegments(segs);
+          const preview = combineSpeechSegments([committedTranscript, currentTranscript]);
+          statusEl.textContent = preview
+            ? tr("statusListeningPreview", { text: preview })
+            : tr("statusListening");
+        };
+
+        rec.onerror = (ev) => {
+          if (ev.error === "no-speech" && !userStopped) {
+            return;
+          }
+          userStopped = true;
+          speechRec = null;
+          isListening = false;
+          stopDialVisuals();
+          committedTranscript = "";
+          currentTranscript = "";
+          btn.classList.remove("recording");
+          btn.textContent = tr("startBtn");
+          if (ev.error === "network") {
+            errorBox.textContent = tr("errSpeechEdge");
+          } else {
+            errorBox.textContent = tr("errSpeechGeneric", { error: ev.error || "unknown" });
+          }
+          errorBox.style.display = "block";
+          statusEl.textContent = tr("statusReadyShort");
+        };
+
+        rec.onend = () => {
+          speechRec = null;
+          if (currentTranscript) {
+            committedTranscript = combineSpeechSegments([committedTranscript, currentTranscript]);
+            currentTranscript = "";
+          }
+          if (!userStopped) {
+            setTimeout(() => {
+              if (!userStopped) {
+                try {
+                  startSpeechSession(SpeechRec, lang);
+                } catch {
+                  flushSpeechTurn();
+                }
+              }
+            }, 80);
+            return;
+          }
+          flushSpeechTurn();
+        };
+
+        rec.start();
+      }
+
+      resetBtn.addEventListener("click", () => {
+        userStopped = true;
+        if (speechRec) {
+          speechRec.stop();
+          speechRec = null;
+        }
+        isListening = false;
+        stopDialVisuals();
+        timerDisplay.textContent = "00:00";
+        committedTranscript = "";
+        currentTranscript = "";
+        conversationId = null;
+        lastRegCode = null;
+        logEl.innerHTML = "";
+        regBox.style.display = "none";
+        errorBox.style.display = "none";
+        btn.classList.remove("recording");
+        btn.textContent = tr("startBtn");
+        statusEl.textContent = tr("statusNewCall");
+      });
+
+      micRingBtn.addEventListener("click", () => btn.click());
+
+      btn.addEventListener("click", async () => {
+        errorBox.style.display = "none";
+        const phone = document.getElementById("phone").value.trim();
+        const lang = langSelect.value;
+        if (phone.length < 10) {
+          errorBox.textContent = tr("errPhone");
+          errorBox.style.display = "block";
+          return;
+        }
+
+        if (isListening) {
+          userStopped = true;
+          statusEl.textContent = tr("statusFinishing");
+          if (speechRec) {
+            speechRec.stop();
+            return;
+          }
+          await flushSpeechTurn();
+          return;
+        }
+
+        if (mediaRecorder && mediaRecorder.state === "recording") {
+          mediaRecorder.stop();
+          stopDialVisuals();
+          btn.classList.remove("recording");
+          btn.textContent = tr("startBtn");
+          statusEl.textContent = tr("statusSendingVoice");
+          return;
+        }
+
+        const useServerStt = publicConfig?.stt_provider && publicConfig.stt_provider !== "mock";
+        if (!useServerStt) {
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRec) {
+            errorBox.textContent = tr("errSpeechUnsupported");
+            errorBox.style.display = "block";
+            return;
+          }
+          committedTranscript = "";
+          currentTranscript = "";
+          userStopped = false;
+          isListening = true;
+          startDialVisuals();
+          btn.classList.add("recording");
+          btn.textContent = tr("stopBtn");
+          statusEl.textContent = tr("statusListening");
+          startSpeechSession(SpeechRec, lang);
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          chunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+          mediaRecorder.onstop = async () => {
+            stream.getTracks().forEach((tTrack) => tTrack.stop());
+            stopDialVisuals();
+            const blob = new Blob(chunks, { type: mediaRecorder.mimeType || "audio/webm" });
+            const form = new FormData();
+            form.append("audio", blob, "turn.webm");
+            form.append("phone", phone);
+            form.append("lang_hint", lang);
+            if (conversationId) form.append("conversation_id", String(conversationId));
+
+            try {
+              const resp = await fetch("/api/webcall/turn", { method: "POST", body: form });
+              const data = await resp.json();
+              if (!resp.ok) {
+                errorBox.textContent = data.detail || tr("errRequest");
+                errorBox.style.display = "block";
+                statusEl.textContent = tr("statusError");
+                return;
+              }
+              conversationId = data.conversation_id;
+              if (data.transcript) addBubble("farmer", data.transcript);
+              addBubble("bot", data.reply_text + " [" + data.stage + "]");
+              statusEl.textContent = tr("statusStageLatency", {
+                stage: data.stage,
+                ms: data.latency_ms,
+              });
+              showRegistration(data.actions);
+
+              const spoken = data.spoken_text || data.reply_text;
+              if (publicConfig?.tts_provider !== "mock" && data.audio_base64) {
+                player.src = `data:${data.audio_mime || "audio/wav"};base64,${data.audio_base64}`;
+                player.style.display = "block";
+                player.play().catch(() => speakFallback(spoken, lang));
+              } else {
+                speakFallback(spoken, lang);
+              }
+            } catch {
+              errorBox.textContent = tr("errNetwork");
+              errorBox.style.display = "block";
+              statusEl.textContent = tr("statusError");
+            }
+          };
+
+          mediaRecorder.start();
+          startDialVisuals();
+          btn.classList.add("recording");
+          btn.textContent = tr("stopBtn");
+          statusEl.textContent = tr("statusListening");
+        } catch {
+          errorBox.textContent = tr("errMicDenied");
+          errorBox.style.display = "block";
+        }
+      });
+    </script>
+  </body>
+</html>

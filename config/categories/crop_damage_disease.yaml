@@ -1,0 +1,131 @@
+id: CROP_DAMAGE_DISEASE
+display_names:
+  mr: पीक नुकसान आणि रोगराई तक्रार
+  hi: फसल क्षति एवं रोग शिकायत
+  en: Crop Damage & Pest/Disease Grievance
+keywords:
+  mr:
+    - पिकाचे नुकसान
+    - पावसामुळे नुकसान
+    - अवेळी पाऊस
+    - गारपीट
+    - पूर
+    - दुष्काळ
+    - किडीचा प्रादुर्भाव
+    - कीड
+    - रोग
+    - करपा
+  hi:
+    - फसल नुकसान
+    - फसल खराब
+    - बारिश से नुकसान
+    - बेमौसम बारिश
+    - ओलावृष्टि
+    - बाढ़
+    - सूखा
+    - कीट प्रकोप
+    - बीमारी
+    - सुंडी
+  en:
+    - crop damage
+    - crop damaged
+    - damaged crop
+    - rain damage
+    - unseasonal rain
+    - hailstorm
+    - flood
+    - drought
+    - pest attack
+    - fungal disease
+    - armyworm
+    - blight
+required_slots:
+  - key: farmer_name
+    type: string
+    followup_question:
+      mr: आपले पूर्ण नाव काय आहे?
+      hi: आपका पूरा नाम क्या है?
+      en: What is your full name?
+    evidence_hint: Identity document or 7/12 land extract
+    extraction_hint: Complainant farmer name
+  - key: district
+    type: string
+    followup_question:
+      mr: आपला जिल्हा कोणता आहे?
+      hi: आपका जिला कौन सा है?
+      en: Which district are you from?
+    evidence_hint: District of farm location
+    extraction_hint: District name
+  - key: taluka
+    type: string
+    followup_question:
+      mr: आपला तालुका कोणता आहे?
+      hi: आपकी तहसील / तालुका कौन सी है?
+      en: What is your taluka / tehsil?
+    evidence_hint: Taluka of farm location
+    extraction_hint: Taluka name
+  - key: village
+    type: string
+    followup_question:
+      mr: आपले गाव कोणते आहे?
+      hi: आपका गाँव कौन सा है?
+      en: What is your village name?
+    evidence_hint: Village where affected crop is situated
+    extraction_hint: Village name
+  - key: problem_description
+    type: string
+    followup_question:
+      mr: पिकाच्या नुकसानीबद्दल किंवा रोगाबद्दल सविस्तर सांगा.
+      hi: फसल के नुकसान या बीमारी के बारे में विस्तार से बताएं।
+      en: Please explain in detail the damage or pest/disease affecting your crop.
+    evidence_hint: Description of visible symptoms or weather event
+    extraction_hint: Summary of damage
+  - key: crop
+    type: string
+    followup_question:
+      mr: नुकसानामध्ये कोणत्या पिकाचा समावेश आहे?
+      hi: नुकसान किस फसल में हुआ है?
+      en: Which crop has suffered damage?
+    evidence_hint: Mentioned crop name
+    extraction_hint: Crop name
+  - key: damage_cause
+    type: string
+    followup_question:
+      mr: नुकसानाचे मुख्य कारण काय आहे (उदा. हवामान, अवकाळी पाऊस, गारपीट, कीड की रोग)?
+      hi: नुकसान की मुख्य वजह क्या है (जैसे बेमौसम बारिश, ओलावृष्टि, कीट या बीमारी)?
+      en: What caused the damage (weather/rain, hailstorm, pest, disease, or unknown)?
+    evidence_hint: Causal event or pest type
+    extraction_hint: weather | pest | disease | flood | drought | unknown
+  - key: date_noticed
+    type: string
+    followup_question:
+      mr: हे नुकसान आपल्या कधी निदर्शनास आले?
+      hi: यह नुकसान आपके ध्यान में किस तारीख को आया?
+      en: On which date did you first notice this damage?
+    evidence_hint: Date of observation
+    extraction_hint: Date noticed
+optional_slots:
+  - key: area_affected
+    type: string
+    followup_question:
+      mr: अंदाजे किती क्षेत्रावरील पिकाचे नुकसान झाले आहे?
+      hi: लगभग कितने रकबे / क्षेत्र में फसल प्रभावित हुई है?
+      en: Approximately how much area of crop was damaged?
+    evidence_hint: Acreage / guntha / hectare
+    extraction_hint: Affected farm area
+  - key: insured
+    type: boolean
+    followup_question:
+      mr: या पिकाचा प्रधानमंत्री पीक विमा काढलेला आहे का?
+      hi: क्या इस फसल का प्रधानमंत्री फसल बीमा कराया हुआ है?
+      en: Is this damaged crop insured under PMFBY?
+    evidence_hint: PMFBY enrollment status
+    extraction_hint: Boolean insurance coverage
+  - key: when_it_happened
+    type: string
+    followup_question:
+      mr: हवामानाची किंवा किडीची घटना नेमकी कधी घडली?
+      hi: यह मौसमी या कीट की घटना किस समय हुई?
+      en: When did the weather event or pest infestation occur?
+    evidence_hint: Calamity timestamp
+    extraction_hint: Incident timestamp

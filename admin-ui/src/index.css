@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--ks-surface);
+    color: var(--ks-on-surface);
+    font-family: var(--ks-font-body);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--ks-font-display);
+  }
+
+  /* Ensure visible, accessible keyboard focus across controls */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2.5px solid var(--ks-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ks-btn-primary {
+    min-height: 44px;
+    background-color: var(--ks-mustard);
+    border: 1.5px solid var(--ks-mustard-border);
+    color: var(--ks-mustard-ink);
+    box-shadow: var(--ks-shadow-tactile);
+    transition: background-color 150ms ease, transform 120ms ease;
+  }
+  .ks-btn-primary:hover:not(:disabled) {
+    background-color: var(--ks-mustard-hover);
+  }
+  .ks-btn-primary:active:not(:disabled) {
+    transform: translate(1px, 1px);
+  }
+
+  .ks-btn-secondary {
+    min-height: 44px;
+    background-color: var(--ks-primary-container);
+    color: var(--ks-on-primary-container);
+    border: 1.5px solid var(--ks-primary);
+    box-shadow: var(--ks-shadow-tactile);
+    transition: background-color 150ms ease, transform 120ms ease;
+  }
+  .ks-btn-secondary:hover:not(:disabled) {
+    background-color: var(--ks-primary);
+  }
+  .ks-btn-secondary:active:not(:disabled) {
+    transform: translate(1px, 1px);
+  }
+
+  .ks-btn-forest {
+    min-height: 44px;
+    background-color: var(--ks-tertiary);
+    color: var(--ks-on-tertiary);
+    border: 1.5px solid var(--ks-on-tertiary-fixed-variant);
+    box-shadow: var(--ks-shadow-tactile);
+    transition: background-color 150ms ease, transform 120ms ease;
+  }
+  .ks-btn-forest:hover:not(:disabled) {
+    background-color: var(--ks-tertiary-container);
+  }
+
+  .ks-btn-ghost {
+    min-height: 44px;
+    background-color: transparent;
+    color: var(--ks-on-surface);
+    border: 1.5px solid var(--ks-mustard-ink);
+    transition: background-color 150ms ease;
+  }
+  .ks-btn-ghost:hover:not(:disabled) {
+    background-color: var(--ks-surface-container-low, var(--ks-surface-low));
+  }
+
+  .ks-input {
+    min-height: 46px;
+    background-color: var(--ks-surface-lowest);
+    color: var(--ks-on-surface);
+    border: 1.5px solid var(--ks-input-border);
+    border-radius: var(--ks-radius-lg);
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  .ks-input:focus {
+    border-color: var(--ks-primary);
+    outline: none;
+  }
+
+  .ks-card-paper {
+    background-color: var(--ks-surface-lowest);
+    border: 1px solid var(--ks-paper-border);
+    box-shadow: var(--ks-shadow-card);
+  }
+
+  .ks-stitched-panel {
+    position: relative;
+    background-color: var(--ks-surface-lowest);
+    border: 1px solid var(--ks-outline-variant);
+    box-shadow: var(--ks-shadow-elevated);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
